@@ -8,6 +8,7 @@ VitaAgent 是一个面向个人健康信息管理与循证健康教育的多轮 
 - `frontend`：Vite + React + TypeScript 对话、档案、记录、趋势和 Run Trace 工作区。
 - `docker-compose.yml`：可选的本地 PostgreSQL/pgvector 和 Redis 依赖。
 - `FEASIBILITY.md`：基于三份设计文档的可行性评估、范围决策和未实现项。
+- `docs/PHASE_ROADMAP.md`：阶段目标、验收条件、当前完成状态和阶段复盘回填模板。
 
 ## 快速开始
 
