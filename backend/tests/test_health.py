@@ -431,15 +431,49 @@ async def test_knowledge_answer_uses_validated_evidence_and_persists_replay_even
 
 
 @pytest.mark.asyncio
-async def test_resume_can_request_more_information_without_null_timestamp_error(client: AsyncClient) -> None:
+async def test_resume_accepts_legacy_run_metadata_without_state_schema_version(
+    client: AsyncClient, test_session_factory,
+) -> None:
     created = await client.post("/api/v1/conversations", json={})
     pending = await client.post("/api/v1/agent/runs", json={
         "conversation_id": created.json()["id"], "message": "帮我记录一下体重", "stream": False,
     })
+    run_id = UUID(pending.json()["run_id"])
+    async with test_session_factory() as session:
+        run = await session.get(AgentRun, run_id)
+        assert run.metadata_json["state_schema_version"] == 1
+        run.metadata_json = {key: value for key, value in run.metadata_json.items() if key != "state_schema_version"}
+        await session.commit()
+
     resumed = await client.post(f"/api/v1/agent/runs/{pending.json()['run_id']}/resume",
                                 json={"message": "取消，不要保存"})
     assert resumed.status_code == 200
     assert resumed.json()["run_status"] == "CANCELLED"
+    assert resumed.json()["state_schema_version"] == 1
+
+
+@pytest.mark.asyncio
+async def test_resume_rejects_unknown_state_schema_version_without_mutating_run(
+    client: AsyncClient, test_session_factory,
+) -> None:
+    created = await client.post("/api/v1/conversations", json={})
+    pending = await client.post("/api/v1/agent/runs", json={
+        "conversation_id": created.json()["id"], "message": "帮我记录一下体重", "stream": False,
+    })
+    run_id = UUID(pending.json()["run_id"])
+    async with test_session_factory() as session:
+        run = await session.get(AgentRun, run_id)
+        run.metadata_json = {**run.metadata_json, "state_schema_version": 999}
+        await session.commit()
+
+    resumed = await client.post(f"/api/v1/agent/runs/{run_id}/resume", json={"message": "取消，不要保存"})
+
+    assert resumed.status_code == 409
+    assert resumed.json()["detail"] == "run state schema version is not supported"
+    latest = await client.get(f"/api/v1/agent/runs/{run_id}")
+    assert latest.json()["run_status"] == "WAITING_FOR_USER"
+    conversation = await client.get(f"/api/v1/conversations/{created.json()['id']}")
+    assert len(conversation.json()["messages"]) == 2
 
 
 @pytest.mark.asyncio

@@ -11,7 +11,7 @@ from app.agent.tools import TOOL_REGISTRY, AgentToolContext
 from app.knowledge.answer import compose_answer
 from app.knowledge.retrieval import hybrid_search
 
-from .state import AgentState, Intent
+from .state import CURRENT_STATE_SCHEMA_VERSION, AgentState, Intent
 
 URGENT_TERMS = (
     "胸痛",
@@ -62,7 +62,8 @@ def classify_intent(message: str) -> Intent:
 
 def normalize_input(state: AgentState) -> dict[str, Any]:
     message = state["user_input"]
-    return {"normalized_input": " ".join(message.strip().split()), "tool_name": "", "tool_result": {},
+    return {"state_schema_version": CURRENT_STATE_SCHEMA_VERSION,
+            "normalized_input": " ".join(message.strip().split()), "tool_name": "", "tool_result": {},
             "error_code": "", "response": "", "citations": [], "evidence": [], "claims": [],
             "warnings": [], "evidence_status": "INSUFFICIENT", "retrieval_mode": "none",
             "generation_mode": "none", "prompt_version": "", "token_usage": {},

@@ -10,9 +10,12 @@ Intent = Literal[
     "UNSUPPORTED",
 ]
 RiskLevel = Literal["L0", "L1", "L2", "L3", "L4"]
+CURRENT_STATE_SCHEMA_VERSION = 1
+SUPPORTED_STATE_SCHEMA_VERSIONS = {0, CURRENT_STATE_SCHEMA_VERSION}
 
 
 class AgentState(TypedDict, total=False):
+    state_schema_version: int
     user_id: str
     conversation_id: str
     thread_id: str

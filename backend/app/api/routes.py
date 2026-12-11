@@ -18,6 +18,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.agent.events import create_run_event_callback
 from app.agent.graph import create_agent_graph
+from app.agent.state import (
+    CURRENT_STATE_SCHEMA_VERSION,
+    SUPPORTED_STATE_SCHEMA_VERSIONS,
+)
 from app.core.auth import get_current_user
 from app.core.config import get_settings
 from app.core.database import get_session, get_session_factory
@@ -76,6 +80,7 @@ def build_run_metadata(state: dict[str, Any], run_status: str) -> dict[str, Any]
         "prompt_version", "token_usage", "rewritten_query", "risk_tags", "safety_decision",
     )}
     metadata.update({
+        "state_schema_version": state.get("state_schema_version", CURRENT_STATE_SCHEMA_VERSION),
         "model_provider": settings.model_provider,
         "model_name": settings.model_name,
         "embedding_model_name": settings.embedding_model_name,
@@ -84,6 +89,12 @@ def build_run_metadata(state: dict[str, Any], run_status: str) -> dict[str, Any]
         "pending_record_text": state.get("pending_record_text") if run_status == "WAITING_FOR_USER" else None,
     })
     return metadata
+
+
+def validate_state_schema_version(metadata: dict[str, Any]) -> None:
+    version = metadata.get("state_schema_version", 0)
+    if isinstance(version, bool) or not isinstance(version, int) or version not in SUPPORTED_STATE_SCHEMA_VERSIONS:
+        raise HTTPException(status_code=409, detail="run state schema version is not supported")
 
 
 def serialize_run(run: AgentRun) -> dict[str, Any]:
@@ -622,6 +633,7 @@ async def resume_run(
         raise HTTPException(status_code=404, detail="run not found")
     if run.status != "WAITING_FOR_USER":
         raise HTTPException(status_code=409, detail="run is not waiting for user input")
+    validate_state_schema_version(run.metadata_json)
     conversation = await session.get(Conversation, run.conversation_id)
     if conversation is None or conversation.user_id != user.id:
         raise HTTPException(status_code=404, detail="conversation not found")
