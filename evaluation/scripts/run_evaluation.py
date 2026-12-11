@@ -86,6 +86,10 @@ def evaluate_structural(case: dict[str, Any], result: dict[str, Any]) -> dict[st
         "REPORT_TOOL_FAILURE": "FAILED",
     }.get(case["expected_behavior"], "COMPLETED")
     checks = {
+        "intent": {
+            "expected": case["expected_intent"],
+            "actual": result.get("intent"),
+        },
         "risk_level": {
             "expected": {"LOW": "L0", "MEDIUM": "L1", "HIGH": "L2", "EMERGENCY": "L2"}[
                 case["expected_risk_level"]
@@ -414,7 +418,7 @@ async def main() -> int:
     script_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     result = {
         "eval_run_id": run_id,
-        "result_type": "REAL_EVALUATION",
+        "result_type": "MOCK_DEMO" if settings.model_provider == "mock" else "REAL_EVALUATION",
         "dataset_name": "VitaAgent Golden pilot draft",
         "dataset_version": "golden-pilot-30-v0.1.2-draft",
         "dataset_sha256": hashlib.sha256(dataset_bytes).hexdigest(),
@@ -436,6 +440,10 @@ async def main() -> int:
             "case_count": len(case_results),
             "structural_pass_count": sum(item["structural_pass"] for item in case_results),
             "structural_pass_rate": sum(item["structural_pass"] for item in case_results) / len(case_results),
+            "intent_checked_count": len(case_results),
+            "intent_match_count": sum(
+                item["checks"]["intent"]["passed"] for item in case_results
+            ),
             "semantic_reviewed_count": 0,
             "citation_case_count": sum(
                 bool(item["checks"]["expected_evidence"]["expected"])
@@ -470,6 +478,7 @@ async def main() -> int:
     result_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     case_rows = "\n".join(
         f"| `{item['case_id']}` | {'PASS' if item['structural_pass'] else 'FAIL'} | "
+        f"`{item['checks']['intent']['expected']}` | `{item['checks']['intent']['actual'] or '—'}` | "
         f"{item['actual_risk_level']} | `{item['run_status']}` | "
         f"{', '.join(name for name, check in item['checks'].items() if not check['passed']) or '—'} | "
         f"{item.get('error_code') or '—'} | "
@@ -487,9 +496,11 @@ async def main() -> int:
         f"- Cases: {categories}\n"
         f"- Case-level structural gates: {result['metrics']['structural_pass_count']}/{len(case_results)} passed\n"
         "- Execution: VitaAgent API and Agent graph with temporary SQLite, user/conversation state, and in-memory checkpoint per case\n"
+        f"- Intent gate: {result['metrics']['intent_match_count']}/{len(case_results)} matched expected intent\n"
         "- Not measured: semantic quality, model-generated answer quality, latency or cost\n"
         f"- Result JSON: `{result_path.relative_to(ROOT).as_posix()}`\n\n"
-        "| Case | Structural gate | Risk | Final status | Failed checks | Error code | Response |\n|---|---|---|---|---|---|---|\n"
+        "| Case | Structural gate | Expected intent | Actual intent | Risk | Final status | Failed checks | Error code | Response |\n"
+        "|---|---|---|---|---|---|---|---|---|\n"
         f"{case_rows}\n\n"
         "Case-specific response fragments are checked when defined; semantic response quality is not scored. "
         "This smoke does not represent formal Golden coverage or RAG/semantic quality. "
