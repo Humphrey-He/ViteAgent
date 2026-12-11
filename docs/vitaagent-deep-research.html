@@ -1,0 +1,2193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VitaAgent 市场需求、受众画像与 MVP 功能规划 — Deep Research 深度调研报告</title>
+  <style>
+    :root {
+      --bg: #edf3ef;
+      --bg-glow: #d7eee1;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-soft: #f5f9f6;
+      --border: #d8e5dc;
+      --border-strong: #bdd3c5;
+      --ink: #14211f;
+      --ink-heading: #163027;
+      --ink-muted: #5a6c65;
+      --ink-subtle: #788982;
+      --brand: #14714d;
+      --brand-hover: #0e5a3d;
+      --brand-mid: #3a7760;
+      --brand-pill: #e5f2e9;
+      --brand-pill-text: #1c5b41;
+      --amber-bg: #fff6dc;
+      --amber-border: #f0d78c;
+      --amber-text: #855e11;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #b42318;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1d4ed8;
+      --purple-bg: #f5f3ff;
+      --purple-border: #ddd6fe;
+      --purple-text: #5b21b6;
+      --shadow-sm: 0 4px 16px rgba(20, 56, 42, 0.05);
+      --shadow-md: 0 16px 40px rgba(20, 56, 42, 0.08);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: "Inter", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 92% 0%, var(--bg-glow) 0%, transparent 34%),
+        radial-gradient(circle at 0% 25%, #e1f0e7 0%, transparent 30%),
+        var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(20, 113, 77, 0.28);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    a:hover {
+      color: var(--brand-hover);
+      border-bottom-color: var(--brand-hover);
+    }
+
+    /* Layout Shell */
+    .layout {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 28px;
+      padding: 28px 28px 80px;
+      align-items: start;
+    }
+
+    /* Sidebar TOC */
+    .sidebar {
+      position: sticky;
+      top: 24px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #14714d, #2b8b60);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--ink-heading);
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+    .toc-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-subtle);
+      margin: 14px 0 6px 10px;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .toc-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 550;
+      color: var(--ink-muted);
+      border: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .toc-list a:hover {
+      background: var(--surface-soft);
+      color: var(--ink-heading);
+    }
+    .toc-list a.active {
+      background: var(--brand-pill);
+      color: var(--brand-pill-text);
+      font-weight: 700;
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.72;
+      min-width: 18px;
+    }
+    .sidebar-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--ink-subtle);
+      display: grid;
+      gap: 6px;
+    }
+    .sidebar-meta strong { color: var(--ink-heading); }
+    .btn-print {
+      margin-top: 12px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--ink-heading);
+      font-size: 12.5px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-print:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      min-width: 0;
+    }
+
+    /* Hero Header */
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(20, 113, 77, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--brand-mid);
+      background: var(--brand-pill);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .hero-card h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.18;
+      letter-spacing: -0.03em;
+      margin: 16px 0 12px;
+      color: var(--ink-heading);
+      font-weight: 850;
+    }
+    .hero-card h1 span { color: var(--brand); }
+    .tldr-box {
+      background: linear-gradient(135deg, #f3faf6, #eaf5ee);
+      border-left: 4px solid var(--brand);
+      border-radius: 0 14px 14px 0;
+      padding: 16px 20px;
+      margin: 18px 0 24px;
+      font-size: 15px;
+      color: var(--ink);
+    }
+    .tldr-box strong { color: var(--brand-hover); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .kpi-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+    }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 850;
+      color: var(--brand);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .kpi-val.warn { color: var(--amber-text); }
+    .kpi-val.danger { color: var(--red-text); }
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-heading);
+      margin-top: 6px;
+    }
+    .kpi-desc {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Principle Banner */
+    .principle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .principle-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .principle-item strong {
+      display: block;
+      color: var(--ink-heading);
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .section-header h2 {
+      margin: 4px 0 0;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--ink-heading);
+      letter-spacing: -0.02em;
+    }
+    h3 {
+      font-size: 17px;
+      font-weight: 750;
+      color: var(--ink-heading);
+      margin: 26px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    h3 .h3-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-pill);
+      color: var(--brand-pill-text);
+    }
+    p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .callout.amber {
+      background: var(--amber-bg);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+    .callout.danger {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+    .callout.emerald {
+      background: #eef8f2;
+      border-color: #bfe0cd;
+      color: #164e36;
+    }
+    .callout strong { font-weight: 750; }
+
+    /* Two-column & Three-column grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .sub-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .sub-card.highlight-red {
+      border-top: 3px solid var(--red-text);
+      background: #fffafa;
+    }
+    .sub-card.highlight-green {
+      border-top: 3px solid var(--brand);
+    }
+    .sub-card.highlight-amber {
+      border-top: 3px solid #d97706;
+    }
+    .sub-card h4 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--ink-heading);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sub-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink);
+    }
+    .sub-card li { margin-bottom: 8px; }
+    .sub-card li:last-child { margin-bottom: 0; }
+
+    /* Badges & Tags */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-cn { background: #e6f4ea; color: #137333; }
+    .badge-us { background: #e8f0fe; color: #1967d2; }
+    .badge-p0 { background: #14714d; color: #ffffff; }
+    .badge-p1 { background: #2b8b60; color: #ffffff; }
+    .badge-p2 { background: #e5f2e9; color: #1c5b41; border: 1px solid #b8d8c5; }
+    .badge-p3 { background: #f3f4f6; color: #6b7280; border: 1px solid #d1d5db; }
+
+    .tag-core { background: #dcfce7; color: #166534; }
+    .tag-tech { background: #dbeafe; color: #1e40af; }
+    .tag-obs  { background: #f3e8ff; color: #6b21a8; }
+
+    .pain-tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .pain-tag.hallucination { background: #fee2e2; color: #991b1b; }
+    .pain-tag.memory { background: #e0e7ff; color: #3730a3; }
+    .pain-tag.anxiety { background: #ffedd5; color: #9a3412; }
+    .pain-tag.friction { background: #fef9c3; color: #854d0e; }
+    .pain-tag.commercial { background: #fce7f3; color: #9d174d; }
+    .pain-tag.generic { background: #f1f5f9; color: #475569; }
+
+    /* Visual Bar Charts */
+    .chart-box {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin: 18px 0;
+    }
+    .chart-title {
+      font-size: 14px;
+      font-weight: 750;
+      color: var(--ink-heading);
+      margin-bottom: 4px;
+    }
+    .chart-sub {
+      font-size: 12px;
+      color: var(--ink-subtle);
+      margin-bottom: 16px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 62px;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 13px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-label { font-weight: 600; color: var(--ink-heading); }
+    .bar-track {
+      height: 12px;
+      background: #eaf1ec;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #14714d, #369b70);
+    }
+    .bar-fill.danger { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .bar-fill.amber { background: linear-gradient(90deg, #d97706, #f59e0b); }
+    .bar-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 750;
+      font-size: 12.5px;
+      color: var(--ink-heading);
+    }
+
+    /* Filter Toolbar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 14px 0 16px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      margin-right: 4px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+    .filter-btn.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      font-family: var(--font-mono);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-solid);
+      margin: 12px 0 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 820px;
+    }
+    th {
+      background: #f2f7f4;
+      color: var(--ink-heading);
+      font-weight: 750;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-strong);
+      vertical-align: top;
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e7efe9;
+      vertical-align: top;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f9fcfa; }
+    .quote-text {
+      font-style: normal;
+      color: #1f2e29;
+    }
+    .quote-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: #eef2f0;
+      color: #475b53;
+      margin-right: 5px;
+      vertical-align: 1px;
+    }
+    .src-cell {
+      font-size: 12px;
+      min-width: 145px;
+    }
+    .src-date {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-subtle);
+      margin-top: 3px;
+    }
+
+    /* Structural Pain Cards */
+    .pain-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pain-card {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .pain-card-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      text-transform: uppercase;
+    }
+    .pain-card h4 {
+      margin: 4px 0 8px;
+      font-size: 15.5px;
+      color: var(--ink-heading);
+    }
+    .pain-split {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+    .pain-split div {
+      background: var(--surface-soft);
+      padding: 9px 11px;
+      border-radius: 8px;
+    }
+
+    /* Gap Q&A Accordion/Cards */
+    .gap-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .gap-item {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+    .gap-item.wedge {
+      background: linear-gradient(135deg, #f0faf4, #ffffff);
+      border: 1.5px solid var(--brand);
+    }
+    .gap-q {
+      font-size: 14.5px;
+      font-weight: 750;
+      color: var(--ink-heading);
+      margin-bottom: 8px;
+    }
+    .gap-a { font-size: 13.5px; color: var(--ink); margin: 0; }
+
+    /* Interactive Demo Scenarios */
+    .demo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .demo-tab {
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--ink-muted);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .demo-tab:hover { border-color: var(--brand); color: var(--brand); }
+    .demo-tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(20, 113, 77, 0.22);
+    }
+    .demo-tab.danger-tab.active {
+      background: var(--red-text);
+      border-color: var(--red-text);
+      box-shadow: 0 6px 16px rgba(180, 35, 24, 0.22);
+    }
+    .demo-panel { display: none; }
+    .demo-panel.active {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: start;
+    }
+    .demo-spec {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+    .demo-block-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-mid);
+      margin: 14px 0 6px;
+    }
+    .demo-block-title:first-child { margin-top: 0; }
+    .user-bubble {
+      background: #edf6f0;
+      border: 1px solid #cce3d5;
+      border-radius: 14px 14px 4px 14px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      color: var(--ink-heading);
+      font-weight: 550;
+    }
+    .pipeline-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .pipeline-steps li {
+      display: flex;
+      gap: 10px;
+      font-size: 13px;
+      background: var(--surface-soft);
+      padding: 9px 11px;
+      border-radius: 9px;
+      border-left: 3px solid var(--brand);
+    }
+    .pipeline-steps.danger li { border-left-color: var(--red-text); background: #fff7f7; }
+    .step-idx {
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: var(--brand);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+    .pipeline-steps.danger .step-idx { color: var(--red-text); }
+
+    /* Mock Frontend UI Preview */
+    .ui-mock {
+      background: #f6faf7;
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+    .ui-mock-bar {
+      background: #fff;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-heading);
+    }
+    .ui-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--brand);
+      font-size: 11.5px;
+    }
+    .ui-dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2b8b60;
+    }
+    .ui-dot.red { color: var(--red-text); }
+    .ui-dot.red::before { background: var(--red-text); }
+    .ui-mock-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .mock-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .mock-card.emergency {
+      background: #fef2f2;
+      border: 1.5px solid #dc2626;
+      color: #7f1d1d;
+    }
+    .cite-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--brand-pill);
+      color: var(--brand-pill-text);
+      font-size: 11px;
+      font-weight: 700;
+      margin: 2px 3px 2px 0;
+    }
+    .confirm-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--amber-text);
+    }
+    .mini-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+    }
+    .mini-btn.ghost {
+      background: #fff;
+      color: var(--ink-muted);
+      border-color: var(--border-strong);
+    }
+    .slot-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .slot-chip {
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f0f6f2;
+      border: 1px solid var(--border-strong);
+      color: var(--ink-heading);
+      font-weight: 600;
+    }
+
+    /* Rules List */
+    .rule-grid {
+      display: grid;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .rule-card {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 14px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      align-items: start;
+    }
+    .rule-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--brand-pill);
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 850;
+      font-size: 14px;
+    }
+    .rule-card h4 { margin: 0 0 6px; font-size: 15px; color: var(--ink-heading); }
+    .rule-card p { margin: 0; font-size: 13.5px; color: var(--ink-muted); }
+
+    /* Quadrant SVG */
+    .svg-container {
+      width: 100%;
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin: 16px 0;
+    }
+
+    /* Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-subtle);
+      padding: 12px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .layout { grid-template-columns: 1fr; padding: 16px 16px 60px; }
+      .sidebar { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .principle-grid, .grid-2, .grid-3, .pain-grid, .demo-panel.active { grid-template-columns: 1fr; }
+      .hero-card, .section-card { padding: 24px 20px; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .bar-row { grid-template-columns: 118px minmax(0, 1fr) 52px; font-size: 12px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .sidebar, .filter-bar, .btn-print { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .section-card, .hero-card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid-page; margin-bottom: 18px; }
+      .demo-panel { display: grid !important; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <!-- Left Navigation -->
+    <aside class="sidebar" aria-label="文档目录">
+      <div class="brand-lockup">
+        <div class="brand-mark">V</div>
+        <div>
+          <div class="brand-title">VitaAgent Research</div>
+          <div class="brand-sub">Deep Research · 产品战略与 MVP 规划</div>
+        </div>
+      </div>
+
+      <div class="toc-group-label">调研导航</div>
+      <ul class="toc-list" id="tocList">
+        <li><a href="#executive-summary" class="active"><span class="toc-num">00</span>核心结论与反偏见立场</a></li>
+        <li><a href="#task1-trends"><span class="toc-num">01</span>市场趋势与真伪需求验证</a></li>
+        <li><a href="#task1-feedback"><span class="toc-num">01b</span>15 条真实用户原话取证</a></li>
+        <li><a href="#task2-personas"><span class="toc-num">02</span>核心受众画像与排除人群</a></li>
+        <li><a href="#task3-competitors"><span class="toc-num">03</span>8 款活跃竞品对标与缺口</a></li>
+        <li><a href="#task4-mvp"><span class="toc-num">04</span>MVP 功能分级与工程映射</a></li>
+        <li><a href="#task4-demos"><span class="toc-num">04b</span>4 个前端演示剧本</a></li>
+        <li><a href="#task4-trust"><span class="toc-num">04c</span>可信度与合规红线规范</a></li>
+        <li><a href="#evidence-gaps"><span class="toc-num">05</span>证据边界与未核实项</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        <div><strong>调研时间窗：</strong>2024 – 2026-12</div>
+        <div><strong>合规边界：</strong>非诊断 · 非处方 · 循证科普</div>
+        <div><strong>信源覆盖：</strong>中/美监管文件、Nature Medicine/NIH、Rock Health/KFF、App Store/Reddit/V2EX 一手帖</div>
+      </div>
+      <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+    </aside>
+
+    <!-- Main Report Body -->
+    <main class="main">
+      <!-- HERO / EXECUTIVE SUMMARY -->
+      <header class="hero-card" id="executive-summary">
+        <span class="eyebrow">Deep Research Report · 2024–2026 多源交叉验证</span>
+        <h1><span>VitaAgent</span> 市场需求、受众画像与 MVP 功能规划</h1>
+        <p style="color: var(--ink-muted); max-width: 780px; margin-bottom: 12px;">
+          基于近 24 个月中美监管文件、顶级临床实证研究、15 条可回溯一线用户原话与 8 款活跃竞品核验，以“痛点驱动、允许证伪”的反偏见视角，为循证个人健康管理多轮 AI Agent 划定真实可落地的 MVP 切入点。
+        </p>
+
+        <div class="tldr-box">
+          <strong>两句话核心结论：</strong>2024–2026 年个人健康 AI 的真实刚需已由“体检/化验报告解读、慢病前期自我干预与异地代管父母健康”跑通规模化验证（蚂蚁阿福 3,000 万 MAU、ChatGPT 每周 2.3 亿人问健康），但牛津大学 <em>Nature Medicine</em> 实证与一线用户差评揭示了致命断层——<strong>通用大模型因不主动追问、编造数值、滥用急诊免责而表现不优于传统搜索，垂直产品则困于数据孤岛、黑盒建议与商业导流</strong>。VitaAgent 在 MVP 阶段不应做“大而全健康超级 App”或“拍照算卡路里工具”，而应精准切入<strong>「体检临界异常 + 慢病前期」人群的「个人可控档案 × 主动槽位追问 × 可核验指南原文溯源 × 高危硬拦截」中立轻量工作台</strong>。
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-val">3,000万 / 2.3亿</div>
+            <div class="kpi-label">中美真实高频刚需规模</div>
+            <div class="kpi-desc">蚂蚁阿福 2026-01 达 3,000 万 MAU（日问超 1,000 万）；OpenAI 2026-01 披露每周超 2.3 亿人问健康</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val danger">94.9% → &lt;34.5%</div>
+            <div class="kpi-label">真实交互下的能力雪崩</div>
+            <div class="kpi-desc">牛津 <em>Nature Medicine</em>（2026-02，N=1,298）证实：LLM 静态考试高分，但真实用户使用因缺追问表现不优于搜索</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val warn">3%–4% / 70%</div>
+            <div class="kpi-label">高摩擦打卡的留存断崖</div>
+            <div class="kpi-desc">健康健身 App 平均 30 日留存仅 3%–4%，NIH 综述中位 70% 用户在 100 天内弃用，严格记卡路里弃用率达 80–86%</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-val">0 款</div>
+            <div class="kpi-label">C 端同时打通“信任三角”</div>
+            <div class="kpi-desc">8 款活跃竞品中，尚无消费级产品同时做好“用户可控长期档案 + 主动追问防误判 + 可点击指南原文引用”</div>
+          </div>
+        </div>
+
+        <div class="principle-grid">
+          <div class="principle-item">
+            <strong>反偏见原则 ①：痛点驱动，允许证伪</strong>
+            证伪“拍照精准算中餐热量”“泛化健康闲聊 Bot”“AI 抗衰补剂推荐”等伪需求；明确将 LangGraph/RAG/Rerank 定位为幕后手段而非用户买单理由。
+          </div>
+          <div class="principle-item">
+            <strong>反偏见原则 ②：三层能力严格剥离</strong>
+            MVP 清单逐项标记 <code>用户核心价值</code>、<code>底层技术支撑</code> 与 <code>工程可观测展示</code>，避免把工程指标当成 C 端卖点。
+          </div>
+          <div class="principle-item">
+            <strong>反偏见原则 ③：中美分治与合规底线</strong>
+            严格区分中国（NMPA/卫健委/强生态/代际刚需）与海外（FDA General Wellness/FTC HBNR/高就医成本），严守非诊断、非处方红线。
+          </div>
+        </div>
+      </header>
+
+      <!-- TASK 1: MARKET TRENDS -->
+      <section class="section-card" id="task1-trends">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 01 · Market Reality Check</div>
+            <h2>高频需求趋势验证：真实刚需 vs. 行业伪需求（2024–2026）</h2>
+          </div>
+          <span class="badge badge-cn">拒绝空泛 TAM/SAM · 全采用行为/财报/临床实证</span>
+        </div>
+
+        <p>过去 24 个月中美个人健康 AI 助手呈现截然不同的爆发路径：<strong>中国市场由“超级生态入口 + 体检报告解读 + 异地子女代管父母”拉动</strong>，而<strong>海外市场由“通用大模型吞噬诊前问询 + 无感穿戴/检测订阅”驱动</strong>。与此同时，多个融资过亿美元的伪需求赛道在 2024–2026 年集中退场。</p>
+
+        <div class="grid-2">
+          <!-- China Real Demand -->
+          <div class="sub-card highlight-green">
+            <h4>中国市场：真实增长的高频刚需 <span class="badge badge-cn">China 2024–2026</span></h4>
+            <ul>
+              <li><strong>体检/化验报告解读与跨年趋势对比（最大 C 端入口）</strong>：蚂蚁健康独立 App <strong>AQ</strong> 于 2025 年 6 月上线，据 <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG7hTPAemjkAUVn5usxQdEedt_cd9BcE-H6GWxwt_BcBoE4ORz_iFLKtjrro9DfUV13j8XA_duamsY05OESHmrFIowLuYKzNcTiInkdeBwwm1JdkVKzZ9sGRSIZX92iefdNM-kSfkNPe1r7N7RxeuH6QUUh99UBdD4=" target="_blank" rel="noopener">QuestMobile</a> 监测 4 个月 MAU 破千万（复合增长 83.4%）；2025 年 12 月升级更名<strong>“蚂蚁阿福”</strong>破 1,500 万，截至 <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHtHvKwiWBkUAOdOv3BYWm-KUln1kDdTKFW3qIA-4iRdrhSi9XD3JyRMQ7kt4QVZiJZrzYZ619lPSQ0VA-DLBgG6cF23UCHDrdkl-7w3tGwReN4baAQy9XNU207SG_hCiP4m_qE_HmuGLBznmC38p9KBGbCmw==" target="_blank" rel="noopener">2026 年 1 月上旬 MAU 达 3,000 万、日提问超 1,000 万</a>，并于 2026 年 3 月联合美年健康打通检后链路。<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHFWZI_VbqlhAqV2awVd5N1UAh9vkRrc9f707H8bP-ni79b85o0phrl6vFjozU1IWx6YALokisWFPJtoZzJNXrfmASEu4Wh9n8v64o4OfvqtuVYeops75W0GdluQUxJXoih7dNl1-RsJIWXrKxQTV5sx4ap_ccKSS4Qu827rZTVn9w=" target="_blank" rel="noopener">讯飞晓医</a> 截至 2025 年下半年下载量破 <strong>2,600 万</strong>、累计咨询超 <strong>1.6 亿次</strong>。</li>
+              <li><strong>“替异地父母管健康”与下沉市场普惠</strong>：蚂蚁阿福平台行为数据披露，<strong>超 20% 咨询由异地子女代父母发起</strong>，<strong>55% 用户来自三线及以下城市</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEyO2EVNw82t7SBUXT9g0oMZCcnkCNHFfs6_32fMUPiyey6Et-9VE9BBaDsAf4K5JwenisvVo2RFGtkpC_FsHE4CQKtOCSNwdczBcfslpkGtzIryhQODLMvlU7pVccorDz6aD-yP2cUfbabHKl3uCR3Q0orH2g=" target="_blank" rel="noopener">蚂蚁集团</a> / <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEZvImAiJ6FcBQjg09i_SmOwUydtKVcq1xmVHeUPfkdrzJ-iTfjOUZdkJJBGLWHBNBvmF-Cp6V26Go1JasIXXP2nLwVyPJB-jgTWNXiQbFGt3-_4-cfDDeP1jz5MKRU_hSDoKOP5A6ITSns8Q==" target="_blank" rel="noopener">观察者网</a>）；京东健康 2024–2025 数据亦印证三线及以下城市家庭慢病/常备药消费占比超 <strong>65%</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGvxicbGQh-K0T7n8m6Z9xS0HJHlhblJXk7ugt12XhnRk27GZFulCqbjsFTtukEsJUMVNulPthP3tMKvkDFnXFhAwTRAIkLRHBaScIo8ACyRIs2XWw70As=" target="_blank" rel="noopener">财联社</a>）。</li>
+              <li><strong>代谢与慢病院外管理（庞大存量基数）</strong>：中国高血压患者超 2.7 亿、糖尿病超 1.4 亿，成人<strong>糖尿病前期患病率达 38.1%</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHbk5-srQghgWc5WkvlOwOQK9vzr6Ym1bhweBYWElUlp6oXaOwkYpcgdT1tT_Pd_KA3cm-9CIJObrqdDp_gqqkZy8_My_Dlpf4Z33-RszVMHG7vd_s42rdWxSqaBOkatb9syXfiOmo7" target="_blank" rel="noopener">NIH/PubMed 全国调查</a>）；2025–2026 年政策明确鼓励“AI+基层慢病随访与患者智能服务”（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHuiHmM5L30vfqIR4PzxQDyX-z0dRpmlDNAEfOIeC0NlVXc0JBGB2bUM74lO-Ko650HFuGpLX699oKUPXFTlzM0qTBVQSvyaoC630aMAUIAnKa54WWceeLjoK9xQ75luKsARW7N-joxdOtinwL93Goyf8yh5ww_yz6I4Ke4xIHSdg8hY8P1jXWSqsftvA==" target="_blank" rel="noopener">国家卫健委 2025-11</a>）。</li>
+            </ul>
+          </div>
+
+          <!-- Overseas Real Demand -->
+          <div class="sub-card highlight-green">
+            <h4>海外市场：真实增长的高频刚需 <span class="badge badge-us">US / Global 2024–2026</span></h4>
+            <ul>
+              <li><strong>通用 LLM 吞噬诊前准备与非门诊时段答疑</strong>：OpenAI 于 <a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEMY4a-av_gNtmlACRP-WsW4mHOw4u12wxFKM3Tm46hK0mDUFmMxEh8P4IDQn8Y2fDg8U7xF-dH51pDgf9PHAQnyZjGaOgB128eUvZTkz5LC4pQvi4OlTnv5h3-DL8LPLUAqB_zYVlpgJ03" target="_blank" rel="noopener">2026-01-07 发布 ChatGPT Health</a>，披露全球每周超 <strong>2.3 亿人</strong>（后续报告称达 2.3–3 亿+、占总消息量 &gt;5%、日活超 4,000 万）问健康，其中 <strong>~70% 发生在常规门诊时段之外</strong>，高频用于症状初查、翻译术语与准备就医问题清单。</li>
+              <li><strong>消费者采纳一年翻倍，但高度集中于通用工具</strong>：<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQE4XR8ev0q3piqUMG0SVJzzwmkWNFWJfi-DpG6x_gFQujwMDbn5LgYWNLSgCAial_bkBGHS189JtSqkRTtN9Qle9eskOEzmDutGQlEJRnak1DJ6GI8nV2MzasaOEyI257LtV3hiqaHKGgw9ldOAVOsnZamnHWQPBhq7_5TGK9WRoMNHMdtfoPNOOKxAAoGDj8vx" target="_blank" rel="noopener">Rock Health 第 11 届调研</a>（2025-12 抽样 8,000 名美国成人，2026 初发布）显示，用 AI 查健康的比例一年由 <strong>16% 翻倍至 32%</strong>（64% 每周使用）；其中 <strong>74% 用通用大模型</strong>，仅 5% 用医疗机构 Bot、4% 用险企 Bot。<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQGjPblOyS3eqfydoxyazC6kx-4xjBTXNdNKeLYzxmhAyqTrM7o9UD_ffyX9Dm1xPoxL6XP4Os5NIK3jcwJj3ykxA67M2YblVUAD5ZUEZXSQSqGW9Qiw_rUGBQWdRXZpsj84qc8QRgrz5rOv-ogahnrBhwfRYUOTHmGt-QB5BjTZL4AwClLDYbBOsQLyz40aX0PSVj_ey7Maa1kA08NR64EpY1HaoLN-U0wnoavGCpsHqpi3gkp0QmHe" target="_blank" rel="noopener">KFF 民调（2026-03）</a>同步印证 32% 使用率，核心动因为即时答疑（65%）、诊前查资料（41%）与隐私讨论（36%）。</li>
+              <li><strong>无感硬件 + 消费级检测订阅变现</strong>：美国 57% 成人拥有联网健康设备（83% 每周佩戴 ≥5 天，59% 与医生讨论数据）；Dexcom 非处方 CGM <strong>Stelo</strong> 破 50 万用户、2025 年创收约 <strong>1.3 亿美元</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFmfL5j957jzyCZpCcc4dqnOSlse8IpXHqDqnXZhPMl5UI84rsjJwBrh9-Sjbd7DeRnaTF-wummiw3weO6dTWBNNCq8nq5tiCKZLiK5ov1VxjUDxAdHTlvx7qVamt7KrI8zh79TRSWOMTM01pwQfJDDacB6mNIR-9VMB62koyNHVaMPeeWO0RUaxLrP7wjgZv8LfXJNKAwala4_zf73AyAqgA==" target="_blank" rel="noopener">Dexcom 财报</a>）；D2C 检测平台 <strong>Function Health</strong> 累计完成超 5,000 万次检测、年费降至 $365/年。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- China Abnormal Rate Bar Chart -->
+        <div class="chart-box">
+          <div class="chart-title">中国成年人高频健康异常基线（驱动“检后去焦虑 + 随访”核心刚需）</div>
+          <div class="chart-sub">数据来源：美年健康《年度健康体检大数据蓝皮书（2024版）》（千万级样本，新华网/新京报汇总）及中国大陆全国糖尿病前期流行病学调查（NIH/PubMed，ADA 标准）</div>
+          <div class="bar-row">
+            <div class="bar-label">肺结节（体检检出率）</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 63.6%;"></div></div>
+            <div class="bar-val">63.6%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">甲状腺结节（体检检出率）</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 49.0%;"></div></div>
+            <div class="bar-val">~49%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">脂肪肝（体检检出率）</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 43.6%;"></div></div>
+            <div class="bar-val">43–44%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">糖尿病前期（全国成人）</div>
+            <div class="bar-track"><div class="bar-fill amber" style="width: 38.1%;"></div></div>
+            <div class="bar-val">38.1%</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">血脂异常（标化检出率）</div>
+            <div class="bar-track"><div class="bar-fill" style="width: 29.2%;"></div></div>
+            <div class="bar-val">29.2%</div>
+          </div>
+        </div>
+
+        <!-- Pseudo-demand & Hype Debunked -->
+        <h3>被高估与证伪的 4 类“行业炒作伪需求” <span class="h3-badge" style="background:#fee2e2;color:#991b1b;">防踩坑警示</span></h3>
+        <div class="grid-2">
+          <div class="sub-card highlight-red">
+            <h4>① 手动饮食/卡路里精准打卡（高摩擦 + 羞耻反噬）</h4>
+            <ul>
+              <li><strong>断崖流失</strong>：健康健身 App 平均 30 日留存仅 <strong>3%–4%</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG9QkHIxhSA1pzU0XYBdgNeXjIfbjuCqOFkuCJkSJXO45DkmFlwrJD-zrmAdNLpuFCGz_5aRfLCxTwhrYRFw1dIHhBtkFxJNmR3zYmuOWfj3x2NkWvTz2G5YWolDj9eA-jcX0nrEpdG" target="_blank" rel="noopener">Sahha</a>）；<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFuC9MLvGKNHRKhuo5wj8n_yViSfdSsae92NCowpNcTKwIkh_Oibl9AmqnH1604k398nnidZfpjkLwLdW9s_ee7LDJaTITcA_hD8Dpaiga3Ny6mrkHdNTTiPrOSYV4IK5yJJAHNP1uOmg==" target="_blank" rel="noopener">NIH 综述</a>显示中位 <strong>70%</strong> 用户 100 天内弃用，严格记热量长期弃用率达 <strong>80%–86%</strong>。</li>
+              <li><strong>心理反噬</strong>：伦敦大学学院（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQHwpNLMeSBP34LlMjao46J0aHsN8o1sdk3UyBUFCPuX3UbgMnadctyx3ABJMvHWPHX8wayS9DJ2N3V9a6ZGNjOutiPuojBeGBANlQJqPC743QhZQmwJSTntcDbeWjY2KZDKhAmxDqgNg6oZIsIeI6Ah5hvBDyuxkMVc6G1_RqyPsRy5Xu9XsCq3Js5u_ctFil6kPr9M3Q==" target="_blank" rel="noopener">UCL / <em>Br. J. Health Psychol.</em></a>）证实僵化卡路里计数持续触发羞耻与焦虑，促使大量用户主动卸装自保。</li>
+              <li><strong>对 VitaAgent 警示</strong>：必须放弃“强迫用户每餐称重/拍照算精准大卡”，改为“自然语言一句话低摩擦记录 + 温和趋势反馈”。</li>
+            </ul>
+          </div>
+
+          <div class="sub-card highlight-red">
+            <h4>② 独立 D2C 泛化健康聊天机器人（遭通用 LLM 降维打击）</h4>
+            <ul>
+              <li><strong>标志性退场</strong>：累计融资超 <strong>1.23 亿美元</strong>、拥有 CBT 临床循证背书的先驱 <strong>Woebot Health</strong>，于 <strong>2025-06-30 正式关停消费级 D2C App</strong> 并转型 B2B（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQG3Vx9zK4SwJOpDY8-8-KlNpY7tPn8pvipTFz6ylAI4aBqe62eWpzFHwFi0AI-tic0WmgU6Br3ON9Y2K-vlC_eikXtNS1fFSNvK4lEco3H1F6M7jPF2hMkY0mm-Bnq-DF8VH74sYeie2UtWSpDOKbkKMCUCoQ7VDsju64GquPW7j0jJQmVw18Xn" target="_blank" rel="noopener">BHB</a>）。</li>
+              <li><strong>渠道挤压</strong>：无个人专属档案与高频工作流嵌入的独立问答 Bot 获客成本极高，已被 ChatGPT/豆包/蚂蚁阿福免费吞噬（医疗机构自研 Bot 仅 5% 使用率）。</li>
+              <li><strong>对 VitaAgent 警示</strong>：绝不能只做一个“套壳健康问答框”，必须以<strong>结构化档案沉淀 + 多轮追问 + 循证卡片</strong>形成工具型工作台壁垒。</li>
+            </ul>
+          </div>
+
+          <div class="sub-card highlight-red">
+            <h4>③ “AI 自主看病 / 全自动诊所”（撞穿安全与监管双红线）</h4>
+            <ul>
+              <li><strong>商业失败</strong>：融资超 <strong>6.5 亿美元</strong>的独角兽 <strong>Forward Health</strong> 押注 AI 自助诊断舱 CarePods，于 <strong>2024-11 突然倒闭停服</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEEAZuZBPCVOh0Tp0W2o49icMMlrwAYNM5NzGt65G0jzps50JoZ97lZu3MTUrkwn58YjMlFrBCHjLS5kCaZKjM5PtSWuBCtBqEVZUOAaifvO41v96uhhh8xXFS3fI6NsGhvFo6t0IHw5Qb2lwTQKO7gp4NZIOLZK5kXBk1e6rGXBN6v9VqLMg8KL6AmOKdgLGSThessUbYLOFisaDQoc9DIet41T8NBEWuWo8pnk8mC" target="_blank" rel="noopener">Fierce Healthcare</a>）。</li>
+              <li><strong>临床证伪与监管锁死</strong>：牛津 <em>Nature Medicine</em>（2026-02）证实无引导消费者用 LLM 辨病与急诊分诊不优于传统搜索；中国湖南医保局（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQFnjnPHfPskkSLZsZxF-zEcQ-eJ9cnojwKHPASd_u5Yxlq3LVxWNZ6BHe9pYs3_Z8qKW453ctxsvrFxMNLU-WuTjk8wbDVov6oufpAwwXL8rKdrzqSkzmy0-c0JpNKXFEPY0t47flCh04bL" target="_blank" rel="noopener">湘医保发〔2025〕8号</a>）明确“严禁 AI 自动生成处方”；美国 FDA 2026-01-06 指南严禁消费软件越界临床诊断。</li>
+            </ul>
+          </div>
+
+          <div class="sub-card highlight-red">
+            <h4>④ AI 包装的“长寿/抗衰补剂推荐”（营销泡沫、临床零收益）</h4>
+            <ul>
+              <li><strong>顶级实证证伪</strong>：<em>Nature Medicine</em> “TranslAGE” 头对头研究（评估 51 项人类干预试验与 16 种表观遗传时钟）证实，<strong>地中海饮食与运动可减缓生物衰老指标，但非处方长寿补剂几乎无任何可观测收益</strong>（<a href="https://vertexaisearch.cloud.google.com/grounding-api-redirect/AUZIYQEvr5IruCh5p5Ot_S5aGXSCZIJkgwvEkdRTlGiDX5TJNx5x836q1m4119MoTExy-L7FuFf86nI0hwMYzW6Y9BGct_Nn21wqWBQ7agIG1gLPclXwFdHGHpDpH914PWCtzvbWVyFnLNnuxdnAW4SCi9ZkxjncIWjkL2mIPDX_HcQfr3KUXAS8F0eIOkfW3ABkB5epAnI_dC-XWg==" target="_blank" rel="noopener">Medical News Today</a>）。</li>
+              <li><strong>信任透支</strong>：NMN、NR、白藜芦醇等热门成分屡遭纯度与循证质疑；靠卖补剂变现将直接摧毁循证健康助手的立身之本。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 1B: REAL USER FEEDBACK -->
+      <section class="section-card" id="task1-feedback">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 01b · Primary Voice of Customer</div>
+            <h2>15 条高信号真实用户原话取证与 4 大结构性痛点</h2>
+          </div>
+          <span class="badge badge-us">全部来自可核验公开原帖 · 零虚构</span>
+        </div>
+
+        <div class="callout amber">
+          <strong>信源透明度说明：</strong>小红书与知乎因平台强反爬与封闭索引限制，无法直链落地核验单条原帖 URL 与精确发帖日期；为严守“零编造”原则，以下精选的 <strong>15 条高信号样本（中国区 7 条 + 海外区 8 条）</strong>全部采信可直接回溯原文的 <strong>Apple App Store 中国区/美区官方评论、Reddit（r/ChatGPT、r/HealthAnxiety、r/ouraring、r/whoop、r/apple、r/cronometer）、V2EX 及新京报/央视网实测报道</strong>，时间集中于 2025-05 至 2026-12。
+        </div>
+
+        <!-- Interactive Filter Bar -->
+        <div class="filter-bar" id="feedbackFilters">
+          <span class="filter-label">市场：</span>
+          <button class="filter-btn active" data-market="all">全部</button>
+          <button class="filter-btn" data-market="cn">中国区 (7)</button>
+          <button class="filter-btn" data-market="us">海外区 (8)</button>
+          <span class="filter-label" style="margin-left: 10px;">痛点分类：</span>
+          <button class="filter-btn active" data-pain="all">全部痛点</button>
+          <button class="filter-btn" data-pain="hallucination">幻觉信任</button>
+          <button class="filter-btn" data-pain="memory">缺乏记忆</button>
+          <button class="filter-btn" data-pain="anxiety">边界与焦虑放大</button>
+          <button class="filter-btn" data-pain="friction">录入摩擦</button>
+          <button class="filter-btn" data-pain="commercial">隐私/商业导流</button>
+          <button class="filter-btn" data-pain="generic">建议泛泛</button>
+          <span class="filter-count" id="feedbackCount">显示 15 / 15 条</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="feedbackTable">
+            <thead>
+              <tr>
+                <th style="width: 14%;">用户群体 / 产品</th>
+                <th style="width: 40%;">原始反馈（标注原话直引 / 忠实摘要）</th>
+                <th style="width: 12%;">痛点分类</th>
+                <th style="width: 17%;">当前替代 / 绕行方式</th>
+                <th style="width: 17%;">来源 URL 与时间</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- China 1-7 -->
+              <tr data-market="cn" data-pain="memory">
+                <td><span class="badge badge-cn">中国</span><br><strong>替父母管档案子女</strong><br><span style="color:var(--ink-subtle)">蚂蚁阿福(原AQ)</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store 用户 <code>记忆日普通用户</code> ★3）“我在我妈的档案里明明上传了很多检查报告，我选中我妈的身份然后问它根据我妈档案里的检查情况帮我分析问题，结果它回答我说我档案里没有检查报告”</td>
+                <td><span class="pain-tag memory">缺乏记忆</span></td>
+                <td>无顺畅替代，只能在单次对话里反复重新上传与口述病史</td>
+                <td class="src-cell"><a href="https://apps.apple.com/cn/app/%E8%9A%82%E8%9A%81%E9%98%BF%E7%A6%8F-%E8%9A%82%E8%9A%81%E6%97%97%E4%B8%8Bai%E5%81%A5%E5%BA%B7%E5%8A%A9%E6%89%8B/id6743828427" target="_blank" rel="noopener">App Store 中国区</a><span class="src-date">2026-12-08</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="friction">
+                <td><span class="badge badge-cn">中国</span><br><strong>长期体重追踪用户</strong><br><span style="color:var(--ink-subtle)">蚂蚁阿福 + Apple Health</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store 用户 <code>Luxiaozhoua</code> ★1）“阿福申请了读取苹果健康的权限，但没有申请写入，所以我在秤上称完，数据只能留在阿福里，进不了健康……我现在只能每天手动往健康里输数字，一个月下来已经放弃记录了。”</td>
+                <td><span class="pain-tag friction">录入摩擦</span></td>
+                <td>尝试转回薄荷健康/Fitdays 失败，手动抄录 1 个月后彻底放弃</td>
+                <td class="src-cell"><a href="https://apps.apple.com/cn/app/%E8%9A%82%E8%9A%81%E9%98%BF%E7%A6%8F-%E8%9A%82%E8%9A%81%E6%97%97%E4%B8%8Bai%E5%81%A5%E5%BA%B7%E5%8A%A9%E6%89%8B/id6743828427" target="_blank" rel="noopener">App Store 中国区</a><span class="src-date">2026-11-25</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="friction">
+                <td><span class="badge badge-cn">中国</span><br><strong>控糖/减脂打卡用户</strong><br><span style="color:var(--ink-subtle)">蚂蚁阿福</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store 用户 <code>夏嘎</code> ★1）“饮食记录拍照估算重量差距巨大，修改确认之后经常不记录修改结果，还经常汇总记漏餐食，根本没法使用！”（同期用户吐槽：鸡蛋香蕉牛奶每天还要拍照？直接卸载）</td>
+                <td><span class="pain-tag friction">录入摩擦</span></td>
+                <td>直接卸载停用</td>
+                <td class="src-cell"><a href="https://apps.apple.com/cn/app/%E8%9A%82%E8%9A%81%E9%98%BF%E7%A6%8F-%E8%9A%82%E8%9A%81%E6%97%97%E4%B8%8Bai%E5%81%A5%E5%BA%B7%E5%8A%A9%E6%89%8B/id6743828427" target="_blank" rel="noopener">App Store 中国区</a><span class="src-date">2026-11-15</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="commercial">
+                <td><span class="badge badge-cn">中国</span><br><strong>7–8 年减脂老用户</strong><br><span style="color:var(--ink-subtle)">薄荷健康</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store 用户 <code>马铃薯头小肥粉</code> ★1）“作为一个用了七八年app的人感到恶心，现在要记录个东西还得被你塞广告，只有会员才能关广告，卸载了”（同日另有用户反馈关闭传感器权限仍触发摇一摇广告）</td>
+                <td><span class="pain-tag commercial">隐私/商业导流</span></td>
+                <td>卸载放弃（国内用户常转向 FatSecret 或备忘录手记）</td>
+                <td class="src-cell"><a href="https://apps.apple.com/cn/app/%E8%96%84%E8%8D%B7%E5%81%A5%E5%BA%B7-ai%E5%87%8F%E8%82%A5%E5%81%A5%E8%BA%AB%E8%BD%BB%E6%96%AD%E9%A3%9F%E4%BD%93%E9%87%8D%E7%AE%A1%E7%90%86%E5%B9%B3%E5%8F%B0/id457856023" target="_blank" rel="noopener">App Store 中国区</a><span class="src-date">2026-11-24</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="commercial">
+                <td><span class="badge badge-cn">中国</span><br><strong>线上付费问诊患者</strong><br><span style="color:var(--ink-subtle)">丁香医生</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store 用户 <code>mooorse</code> ★1）“非常肯定就是丁香医生收集的，前一天晚上问了问题第二天推销电话就打来了，还能详细知道我问题的内容。”（另有 2026-11 用户吐槽“39元只能问3个问题，不如医院挂专家号”）</td>
+                <td><span class="pain-tag commercial">隐私/商业导流</span></td>
+                <td>回归线下医院挂号面诊</td>
+                <td class="src-cell"><a href="https://apps.apple.com/cn/app/%E4%B8%81%E9%A6%99%E5%8C%BB%E7%94%9F-%E4%B8%89%E7%94%B2%E5%8C%BB%E7%94%9F%E5%9C%A8%E7%BA%BF%E9%97%AE/id911261462" target="_blank" rel="noopener">App Store 中国区</a><span class="src-date">2025-05-31</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="hallucination">
+                <td><span class="badge badge-cn">中国</span><br><strong>体检异常/疑病用户</strong><br><span style="color:var(--ink-subtle)">垂直医疗AI + 豆包</span></td>
+                <td class="quote-text"><span class="quote-badge">实测+原话</span>记者与用户复核发现：个别垂直医疗 AI 将甲状腺核心指标 <strong>TSH</strong> 幻觉误读为孕检指标 <strong>HCG</strong> 并建议排查怀孕；7 款产品满篇“可能/倾向于”且建议打架。受访用户小吴：“豆包安抚我不用担心，如果阿福也说是小问题，我才更放心。”</td>
+                <td><span class="pain-tag hallucination">幻觉信任</span></td>
+                <td>多模型人工交叉核对（豆包+蚂蚁阿福互相印证）；实质问题去公立医院</td>
+                <td class="src-cell"><a href="https://m.bjnews.com.cn/detail/1769171083169612.html" target="_blank" rel="noopener">新京报贝壳财经</a><span class="src-date">2026-01-23</span></td>
+              </tr>
+              <tr data-market="cn" data-pain="anxiety">
+                <td><span class="badge badge-cn">中国</span><br><strong>咽喉不适 & 慢病上班族</strong><br><span style="color:var(--ink-subtle)">AI 问诊软件 / DeepSeek</span></td>
+                <td class="quote-text"><span class="quote-badge">忠实摘要</span>北大教授王岳因喉咙不适咨询 AI，结果被提示“可能是肿瘤，吓了一跳”，线下医生用压舌板一看仅是普通咽炎；另 V2EX 用户 <code>hesorchen</code> 指出通用 Chatbot “用户信息散落在孤立 session，难以沉淀”，<code>BeautifulSoap</code> 吐槽 DeepSeek OCR 读体检表“漏字错数严重”。</td>
+                <td><span class="pain-tag anxiety">边界与焦虑放大</span></td>
+                <td>线下三甲复核；极客用户用手机原生 OCR 转文本后再自建上下文工作台</td>
+                <td class="src-cell"><a href="https://hqtime.huanqiu.com/article/4QJPOj2Ty4s" target="_blank" rel="noopener">央视网 / 环球网</a><br><a href="https://www.v2ex.com/t/1221826" target="_blank" rel="noopener">V2EX t/1221826</a><span class="src-date">2026-02 ~ 07</span></td>
+              </tr>
+
+              <!-- Overseas 8-15 -->
+              <tr data-market="us" data-pain="anxiety">
+                <td><span class="badge badge-us">海外</span><br><strong>日常查症状普通用户</strong><br><span style="color:var(--ink-subtle)">ChatGPT</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/Azratoh</code>，349 赞）“ChatGPT is catastrophic lately. In most medical situation it recommends urgent care — ‘Go to urgent care’, ‘Don’t wait, you should be evaluated by a doctor today’, ‘If … call 911’, etc”</td>
+                <td><span class="pain-tag anxiety">边界与焦虑放大</span></td>
+                <td>降低对 ChatGPT 医疗问答依赖，回归医生或非 AI 资料</td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/ChatGPT/comments/1y2h4d4/chatgpt_is_catastrophic_lately_in_most_medical/" target="_blank" rel="noopener">Reddit r/ChatGPT</a><span class="src-date">2026-11-22</span></td>
+              </tr>
+              <tr data-market="us" data-pain="anxiety">
+                <td><span class="badge badge-us">海外</span><br><strong>健康焦虑症用户</strong><br><span style="color:var(--ink-subtle)">ChatGPT</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/rosesareblackpink</code>，124 赞）“I've been using chatgpt as a way to soothe my health anxiety induced spirals for years and it's the worst thing I've ever done... no symptom is ever harmless... it actually makes me spiral even more.”</td>
+                <td><span class="pain-tag anxiety">边界与焦虑放大</span></td>
+                <td>社区互助“戒断 AI 查病”（同板块 572 赞热帖呼吁彻底停用）</td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/HealthAnxiety/comments/1xmuikr/chatgpt_made_my_health_anxiety_way_worse/" target="_blank" rel="noopener">Reddit r/HealthAnxiety</a><span class="src-date">2026-11-03</span></td>
+              </tr>
+              <tr data-market="us" data-pain="memory">
+                <td><span class="badge badge-us">海外</span><br><strong>多慢病与多病历用户</strong><br><span style="color:var(--ink-subtle)">ChatGPT Health</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/Alternative-Car8221</code>）“Theres no where to store medical records. You effectively have to upload them to a conversation which essentially defeats the entire purpose of this health service... Already disconnected the couple accounts I added to it.”</td>
+                <td><span class="pain-tag memory">缺乏记忆</span></td>
+                <td>断开医疗账号授权绑定，退回原有记录方式</td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/ChatGPT/comments/1vp5zce/chatgpt_health_is_utterly_useless/" target="_blank" rel="noopener">Reddit r/ChatGPT</a><span class="src-date">2026-08-15</span></td>
+              </tr>
+              <tr data-market="us" data-pain="hallucination">
+                <td><span class="badge badge-us">海外</span><br><strong>10 年穿戴追踪用户</strong><br><span style="color:var(--ink-subtle)">ChatGPT Health + Apple Watch</span></td>
+                <td class="quote-text"><span class="quote-badge">实测原话</span>《华盛顿邮报》专栏作者导入 10 年 Apple Health（2,900 万步/600 万心率）求心脏评级，AI 给出 <strong>“F”</strong> 级吓得他立刻发给医生复核，医生回答 <strong>“No”</strong>——AI 将手表的估算值 VO2 max 与换表导致的传感器漂移误读为心脏风险。</td>
+                <td><span class="pain-tag hallucination">幻觉信任</span></td>
+                <td>将 AI 生成报告转交真人医生纠偏</td>
+                <td class="src-cell"><a href="https://9to5mac.com/2026/01/26/apple-watch-user-gave-chatgpt-health-his-data-with-troubling-results/" target="_blank" rel="noopener">9to5Mac / r/apple</a><span class="src-date">2026-01-26</span></td>
+              </tr>
+              <tr data-market="us" data-pain="hallucination">
+                <td><span class="badge badge-us">海外</span><br><strong>智能戒指穿戴用户</strong><br><span style="color:var(--ink-subtle)">Oura Advisor</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/rsdavis90</code>，518 赞）“Oura Advisor spontaneously told me my breathing trend has decreased from 15 breaths per minute to 15 breaths per minute. When I questioned this, it admitted it made it up... continuously make up more data... This tool needs to be removed.”</td>
+                <td><span class="pain-tag hallucination">幻觉信任</span></td>
+                <td>呼吁下线 AI 顾问，仅查看原始生理指标</td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/ouraring/comments/1rnr2td/oura_advisor_is_dangerous/" target="_blank" rel="noopener">Reddit r/ouraring</a><span class="src-date">2026-03-08</span></td>
+              </tr>
+              <tr data-market="us" data-pain="hallucination">
+                <td><span class="badge badge-us">海外</span><br><strong>运动与恢复订阅用户</strong><br><span style="color:var(--ink-subtle)">WHOOP Coach</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/TrinityTosser</code>，69 赞）“Whoop admits it hallucinated my strain, steps &amp; HRV, so what's the point of it? ... Last night it told me to be in bed by 21.50 and screens off by 21.55... What's the point in a device that invents fake data?”</td>
+                <td><span class="pain-tag hallucination">幻觉信任</span></td>
+                <td>质疑设备高额月费订阅价值，考虑停订</td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/whoop/comments/1utbw81/whoop_admits_it_hallucinated_my_strain_steps_hrv/" target="_blank" rel="noopener">Reddit r/whoop</a><span class="src-date">2026-07-11</span></td>
+              </tr>
+              <tr data-market="us" data-pain="friction">
+                <td><span class="badge badge-us">海外</span><br><strong>420+ 天控卡老用户</strong><br><span style="color:var(--ink-subtle)">MyFitnessPal</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（Reddit <code>u/love_me_plenty</code>，35 赞）“I'm having a lot of troubles with the new app updates on Myfitnesspal and in dire need of switching... I have 420+ day data on Myfitnesspal, I wish I could migrate it.”（同月 App Store 密集差评吐槽全屏广告、自定义餐食漏记与扫码锁入付费墙）</td>
+                <td><span class="pain-tag friction">录入摩擦</span></td>
+                <td>成批迁移至 <strong>Cronometer</strong>（免费扫码+精准库）或 <strong>MacroFactor</strong></td>
+                <td class="src-cell"><a href="https://www.reddit.com/r/cronometer/comments/1y08xry/anyone_here_switch_to_cronometer_from_myfitnesspal/" target="_blank" rel="noopener">Reddit r/cronometer</a><span class="src-date">2026-11-19</span></td>
+              </tr>
+              <tr data-market="us" data-pain="generic">
+                <td><span class="badge badge-us">海外</span><br><strong>硬件付费订阅老用户</strong><br><span style="color:var(--ink-subtle)">Oura / WHOOP</span></td>
+                <td class="quote-text"><span class="quote-badge">原话直引</span>（App Store US 用户 <code>Dipesh S</code> ★3）“Readiness is alright coz there is not much insight. Activity score is poor. Played soccer for an hour but still the activity score says only 60. Did nothing on another day and the score is 55.”（另有 2.5 年用户因怕次日睡眠分低而焦虑失眠）</td>
+                <td><span class="pain-tag generic">建议泛泛</span></td>
+                <td>考虑转向 Hume 等竞品，或摘下戒指停用监测</td>
+                <td class="src-cell"><a href="https://apps.apple.com/us/app/oura/id1043837948" target="_blank" rel="noopener">App Store US</a><span class="src-date">2026-12-08</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 4 Structural Pain Points -->
+        <h3>提炼 4 个反复出现的结构性痛点（剔除偶发吐槽）</h3>
+        <div class="pain-grid">
+          <div class="pain-card">
+            <div class="pain-card-num">Structural Pain 01</div>
+            <h4>确定性数值幻觉 × 临床语境盲区</h4>
+            <p style="font-size:13px; color:var(--ink-muted);">把误读数据、估算指标包装成医学断言，缺少对采集误差与个人病史的辨识，直接击碎信任。</p>
+            <div class="pain-split">
+              <div><strong>中国表现：</strong>体检单 OCR 错字漏数、TSH 误读为 HCG、无视病史家族史导致延误就医。</div>
+              <div><strong>海外表现：</strong>把海量穿戴流直喂 LLM 引发联动幻觉（Oura 编造呼吸率、WHOOP 虚构 HRV、ChatGPT 误把换表漂移判心脏 F 级）。</div>
+            </div>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-card-num">Structural Pain 02</div>
+            <h4>一刀切免责护栏反向制造“健康焦虑螺旋”</h4>
+            <p style="font-size:13px; color:var(--ink-muted);">平台为防法律风险采取“宁可吓死也不漏诊”或满篇模糊废话，缺乏循证风险分层与情绪降噪。</p>
+            <div class="pain-split">
+              <div><strong>中国表现：</strong>普通咽炎被提示肿瘤；用户被迫用“豆包+阿福双模型交叉核对”求心理安慰。</div>
+              <div><strong>海外表现：</strong>轻症动辄触发“立刻急诊 / Call 911”；r/HealthAnxiety 爆发“戒断 AI”潮与穿戴评分焦虑（Orthosomnia）。</div>
+            </div>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-card-num">Structural Pain 03</div>
+            <h4>伪记忆 × 生态孤岛导致“越用越割裂”</h4>
+            <p style="font-size:13px; color:var(--ink-muted);">健康管理本质是跨年度纵向追踪，但通用大模型困于孤立 Session，垂直大厂则人为筑数据高墙。</p>
+            <div class="pain-split">
+              <div><strong>中国表现：</strong>体脂秤“只读不写”Apple Health 逼退用户；多人档案切换后 AI 称“档案为空”；拍照改重不保存。</div>
+              <div><strong>海外表现：</strong>ChatGPT Health 缺乏可持久检索的病历档案库（同步流不写入长期记忆），MFP 改版导致 400+ 天老用户迁移受困。</div>
+            </div>
+          </div>
+
+          <div class="pain-card">
+            <div class="pain-card-num">Structural Pain 04</div>
+            <h4>商业化变现与“健康中立信任”的零和冲突</h4>
+            <p style="font-size:13px; color:var(--ink-muted);">免费工具 ARPU 低导致平台加速塞广告、锁付费墙与医药导流，让用户怀疑每条建议背后都有带货动机。</p>
+            <div class="pain-split">
+              <div><strong>中国表现：</strong>摇一摇开屏广告、医院挂号票二维码强导流下载、拍药直连电商闪购、问诊隐私疑似流向电销。</div>
+              <div><strong>海外表现：</strong>核心条码扫描缩入高价付费墙、全屏广告遮挡数据，硬件买断+持续月费引发性价比反噬。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 2: TARGET AUDIENCE PERSONAS -->
+      <section class="section-card" id="task2-personas">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 02 · Behavioral Segmentation</div>
+            <h2>核心受众人群画像与现阶段明确排除人群</h2>
+          </div>
+          <span class="badge badge-cn">按动机 × 频次 × 积累意愿 × 信任门槛聚焦</span>
+        </div>
+
+        <p>摒弃按“25–35 岁白领”等粗放人口学切分，基于 Task 1 与体检大数据/慢病留存实证，将 VitaAgent 优先服务对象收敛为 <strong>2 类 P0 核心人群 + 1 类 P1 次级扩展人群</strong>，并明确划定 <strong>2 类现阶段坚决不做的人群</strong>。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 17%;">人群标签与行为特征</th>
+                <th style="width: 19%;">核心触发瞬间<br><span style="font-weight:500;color:var(--ink-subtle)">(什么时候会打开？)</span></th>
+                <th style="width: 21%;">现有工具与核心不满</th>
+                <th style="width: 22%;">核心诉求与留存关键</th>
+                <th style="width: 21%;">对 AI 助手的信任门槛</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <span class="badge badge-p0">P0 核心</span><br>
+                  <strong>1. 体检临界异常的职场亚健康人群</strong><br>
+                  <span style="font-size:12px;color:var(--ink-muted)">动机：去焦虑+防恶化<br>频次：低频脉冲→周/月度随访<br>数据意愿：中高（愿传体检PDF）</span>
+                </td>
+                <td>拿到年度公司体检报告看到多个红字箭头（肺结节 63.6%、甲状腺结节 ~49%、脂肪肝 43%、血脂异常 29%），医生评语仅写“建议随访/复查”，陷入恐慌或迷茫的当晚。</td>
+                <td>• 百度/通用大模型把良性结节吓成肿瘤，被迫多模型交叉求证<br>• 体检机构报告解读重推销加项套餐<br>• 查完当时焦虑，3 个月后彻底忘记何时复查、历年对比全散落在微信文件里</td>
+                <td><strong>核心诉求：</strong>白话分级解读（90%+良性基线降噪）+ 明确复查周期与科室提问清单。<br><strong>留存关键：</strong>跨年度指标对比档案 + 3/6/12 个月复查前主动提醒 + 关联轻度生活方式改善记录。</td>
+                <td><strong>极高（循证敏感）</strong>：绝不接受无出处的“可能没事/可能癌变”；必须看到明确临床指南来源（如 Fleischner 肺结节指南、中华医学会共识）及风险分层依据。</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="badge badge-p0">P0 核心</span><br>
+                  <strong>2. 慢病前期与代谢自我干预人群</strong><br>
+                  <span style="font-size:12px;color:var(--ink-muted)">(糖尿病前期/高尿酸/轻度高血压/控糖减脂)<br>动机：逆转指标<br>频次：高频（日/隔日）<br>数据意愿：高（但对摩擦极敏感）</span>
+                </td>
+                <td>空腹血糖 6.1–6.9 mmol/L（中国成人糖尿病前期 38.1%）或血压/尿酸临界升高，决定靠饮食睡眠和居家自测逆转；以及刚测完餐后血糖偏高、熬夜后想知道“今天怎么补救”的瞬间。</td>
+                <td>• 传统记录 App（薄荷/MFP）手动搜食物称重耗时 &gt;2 分钟，且塞满广告，第 2 周断崖弃用<br>• 穿戴设备/体脂秤只有孤立数字或黑盒评分，不结合化验单与生活事件解释“为什么今天高”</td>
+                <td><strong>核心诉求：</strong>一句话低摩擦记下血糖/血压/睡眠/饮食，即时看到趋势变化与温和、无羞耻感的可执行微调建议。<br><strong>留存关键：</strong>跨过第 1–14 天激活断崖与第 17–18 周疲惫期（CDC DPP 实证），实现 &lt;15 秒自然语言录入 + 趋势可视化反馈。</td>
+                <td><strong>中高（一致与准确敏感）</strong>：零容忍数值幻觉（绝不能编造血糖/血压历史值）；能明确区分“估算参考”与“实测数据”，且工具纯净无卖药/卖代餐嫌疑。</td>
+              </tr>
+              <tr>
+                <td>
+                  <span class="badge badge-p1">P1 次级扩展</span><br>
+                  <strong>3. 替异地父母管健康的“家庭数字代理人”</strong><br>
+                  <span style="font-size:12px;color:var(--ink-muted)">动机：替长辈防踩坑/盯慢病<br>频次：中频（周/月）<br>数据意愿：高（愿替父母归档）</span>
+                </td>
+                <td>父母发来一张拍歪的医院化验单或药盒照片，问“这个偏高要不要停药/要不要买电视上说的保健品？”（蚂蚁阿福超 20% 咨询属此类场景）。</td>
+                <td>• 现有 App 家庭成员档案与 AI 对话割裂（上传了妈妈报告却答“档案为空”）<br>• 父母易信伪科学养生短视频，子女口头劝不动，需要权威白话依据转发给父母看</td>
+                <td><strong>核心诉求：</strong>多角色隔离档案（本人/父亲/母亲不串数据）+ 一键生成给父母看的“大白话+权威出处”科普卡片 + 就医前陪诊问题清单。<br><strong>留存关键：</strong>长期沉淀父母慢病史与用药清单（只记录提醒、不调药），降低每次换医院复诊的沟通成本。</td>
+                <td><strong>极高（安全责任感强）</strong>：对涉及老年人用药/急症的回答极度谨慎；必须能第一时间识别高危红旗并明确催促线下就医，绝不能附和长辈“自己停药/吃偏方”。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>现阶段明确不建议服务的 2 类人群（主动战略舍弃）</h3>
+        <div class="grid-2">
+          <div class="sub-card highlight-red">
+            <h4>排除 ①：急性发作期、重度复杂慢病及需要处方/调药人群</h4>
+            <ul>
+              <li><strong>排除理由（法规 + 安全双不可逾越）</strong>：直接触碰中国 NMPA 三类医疗器械、卫健委《互联网诊疗监管细则》与美国 FDA 临床决策红线；且牛津 <em>Nature Medicine</em>（2026-02）已证实消费级 LLM 急诊分诊失误率高。</li>
+              <li><strong>产品处理策略</strong>：不做诊疗替代，在系统最前端部署<strong>确定性高危红旗硬拦截</strong>，第一时间终止常规对话并输出急救/线下就医指引。</li>
+            </ul>
+          </div>
+          <div class="sub-card highlight-red">
+            <h4>排除 ②：极度低频一次性查病者 / 重度健康焦虑患者 / 长寿补剂猎奇群体</h4>
+            <ul>
+              <li><strong>排除理由（商业与留存不可持续）</strong>：无数据沉淀意愿的“一次性随手查病”已被 ChatGPT、豆包与蚂蚁阿福免费覆盖，独立产品零获客优势；重度健康焦虑者易陷入强迫性反复求证螺旋（r/HealthAnxiety 实证），违背产品善意；抗衰补剂群体缺乏循证依据（<em>Nature Medicine</em> TranslAGE 证伪）。</li>
+              <li><strong>产品处理策略</strong>：不投放泛医疗流量词买量，不做“抗衰评分/补剂推荐”，聚焦有明确体检/慢病数据沉淀意愿的用户。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 3: COMPETITIVE BENCHMARKING -->
+      <section class="section-card" id="task3-competitors">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 03 · Active Competitive Landscape</div>
+            <h2>8 款国内外活跃竞品对标与差异化缺口分析（2025–2026 核验）</h2>
+          </div>
+          <span class="badge badge-us">严格核实已发布功能 · 剔除下线与传闻</span>
+        </div>
+
+        <p>覆盖<strong>国内医疗/健康 AI（4 款）</strong>、<strong>海外穿戴与系统生态（2 款）</strong>及<strong>新兴消费级 AI 健康 Agent（2 款）</strong>共 8 款 2025–2026 年正常运营的代表产品（另附华为运动健康、WHOOP Coach、MyFitnessPal、Doctronic 关键事实对照）。</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 14%;">产品与市场</th>
+                <th style="width: 16%;">核心场景</th>
+                <th style="width: 17%;">交互形态</th>
+                <th style="width: 17%;">循证与引用机制</th>
+                <th style="width: 17%;">长期记忆与档案沉淀</th>
+                <th style="width: 19%;">已核实明显短板</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. 蚂蚁阿福（原蚂蚁 AQ）</strong><br><span class="badge badge-cn">中国 · 3000万MAU</span></td>
+                <td>全生命周期个人/全家健康咨询、体检报告解读、名医分身、挂号陪诊</td>
+                <td>多轮对话 + 2026 实时音视频“望闻问切” + 识图 OCR + 全家看板 + 硬件/CGM 互联</td>
+                <td>万亿语料百灵大模型 + 数百名三甲名医“AI 分身”背书；<strong>C 端缺标准文献原文直链</strong></td>
+                <td>全家多角色健康档案 + 穿戴/CGM 同步（但一线反馈存在“切换母亲档案读不到报告”断层）</td>
+                <td>① 建议靠 IP 背书而非可核验指南直链；② 体脂秤只读不写 Apple Health；③ 存在医院扫码强导流与电商买药导流。</td>
+              </tr>
+              <tr>
+                <td><strong>2. 讯飞晓医</strong><br><span class="badge badge-cn">中国 · 2600万+下载</span></td>
+                <td>症状自查分诊、多份体检/病历联合解读、高血压/血糖/尿酸跨期趋势</td>
+                <td>自然语言对话 + 报告/病历拍照 OCR + 个人数字健康空间趋势图</td>
+                <td>星火医疗 X1/X2 专家思维链（CoT）+ 权威医学库阐释推理；<strong>缺可点击外部指南原文链</strong></td>
+                <td>强医疗病历与体检档案自动归档，支持跨时间节点纵向趋势对比</td>
+                <td>① C 端循证依据不可逐条点击复核；② 日常高频饮食/穿戴生活方式闭环较弱；③ 个别基础时间逻辑与边界理解仍有差评。</td>
+              </tr>
+              <tr>
+                <td><strong>3. 丁香医生 / 丁香园 AI</strong><br><span class="badge badge-cn">中国 · 循证标杆</span></td>
+                <td>C 端权威科普问答与图文问诊；B 端（用药助手/临床决策）深度循证辅诊</td>
+                <td>B 端：AI 问答 + 路径流程图 + 原文循证面板；C 端：轻量化科普卡片 + 真人付费问诊</td>
+                <td><strong>国内循证天花板（限 B 端）</strong>：所有建议可溯源至权威指南/原文；C 端依托医生审核科普库</td>
+                <td><strong>C 端极弱</strong>：缺乏长期个人化健康档案库、多轮个人记忆与穿戴数据联动</td>
+                <td>① 强循证能力锁在医生 B 端，C 端缺少持久化个人上下文；② 付费问诊性价比与隐私电销疑虑遭 App Store 差评。</td>
+              </tr>
+              <tr>
+                <td><strong>4. 薄荷健康</strong><br><span class="badge badge-cn">中国 · 减脂垂类</span></td>
+                <td>减脂控卡、中餐热量营养估算、体脂体重长期追踪与营养师管理</td>
+                <td>AI 拍照识餐 + “一句话全记录” + 营养报表 + 体脂秤/HealthKit 同步</td>
+                <td>百万级中国本土食物营养库 + 营养师体系；<strong>无临床医学指南/文献引用</strong></td>
+                <td>长期三餐/体重/围度曲线完备；<strong>不含体检化验单、病历与慢病史</strong></td>
+                <td>① 场景高度窄化于减重；② 中餐隐形油盐估重需手调；③ 广告（开屏/摇一摇）与会员墙重度伤害老用户留存。</td>
+              </tr>
+              <tr>
+                <td><strong>5. Apple Health</strong><br><span class="badge badge-us">全球 · 系统底座</span></td>
+                <td>跨穿戴/跨应用数据聚合中枢、美区医院 EHR 同步、运动语音激励</td>
+                <td>结构化仪表盘 + 趋势通知 + watchOS <em>Workout Buddy</em>；<strong>无原生 AI 对话页</strong></td>
+                <td>合规极度审慎；无对话式 AI 动态文献引用体系</td>
+                <td>端侧隐私极强的结构化数据仓库，但<strong>非语义化 AI 长期对话记忆</strong></td>
+                <td><strong>核实事实：</strong>传闻的独立 AI 教练 <em>Project Mulberry / Health+</em> 已于 2026 初证实缩水重构；原生仍“海量数据但缺 NL 深度分析”。</td>
+              </tr>
+              <tr>
+                <td><strong>6. Oura Advisor</strong><br><span class="badge badge-us">欧美 · 穿戴 AI</span></td>
+                <td>睡眠、准备度、压力韧性与女性周期对话式解读与主动回访</td>
+                <td>指环指标看板 + 手动标签 + 对话式 AI 顾问深度联动</td>
+                <td>内部临床医生与女性健康专家联合对齐医学标准；<strong>C 端黑盒输出，无外部文献超链</strong></td>
+                <td>支持 <strong>Memories</strong> 跨会话记忆生活事件/习惯/目标，且支持用户随时查看与删除</td>
+                <td>① 数据局限于指环（缺化验单/病历/饮食）；② 2026 社区爆发“编造呼吸率下降”数值幻觉风波；③ 硬件+持续订阅门槛高。</td>
+              </tr>
+              <tr>
+                <td><strong>7. ChatGPT Health</strong><br><span class="badge badge-us">美国首发 · 2026-01</span></td>
+                <td>跨穿戴/跨 App 数据综合问答、化验单通俗解读、诊前准备</td>
+                <td>独立隐私隔离对话空间 + 原生同步 Apple Health / Oura / WHOOP / MFP / 部分 EHR</td>
+                <td>联合临床医生设计，可检索公开资料，但<strong>无强制临床证据分级与指南绑定</strong></td>
+                <td>与普通聊天隔离的对话记忆；<strong>原始同步数据流绝不自动写入长期记忆</strong></td>
+                <td>① 无原生结构化个人病历时间轴与监测看板（用户吐槽仍需往对话里反复传文件）；② 误判穿戴估算值（如 VO2 max 判心脏 F）；③ 限美区。</td>
+              </tr>
+              <tr>
+                <td><strong>8. Guava Health</strong><br><span class="badge badge-us">美国 · 新兴 PHR Agent</span></td>
+                <td>复杂病史/慢病患者全量病历聚合、化验单趋势解读、症状诱因相关性挖掘</td>
+                <td>结构化 PHR 时间轴 + 直连全美 5 万+医院门户/PDF + 多穿戴 + <strong>NFC 标签一碰记录</strong></td>
+                <td>严格锚定用户真实病历文档转译，<strong>不主打外部临床指南引用链与证据分级</strong></td>
+                <td><strong>结构化长期健康档案标杆</strong>：跨院 EHR、化验、用药与穿戴形成可检索时间轴</td>
+                <td>① 强依赖美国 FHIR/MyChart 互通基建，国内难以照搬；② 相关性挖掘易误导为因果，缺透明临床指南分级与急诊分流。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>补充竞品核验备注：</strong>① <strong>华为运动健康</strong>（玄玑感知 80+ 指标 + WATCH D3 血压 + 维感 G1 CGM）硬件与体征看板极强，但弱于开放式跨病历自然语言推理与透明循证；② <strong>WHOOP Coach</strong>（2026 中推 My Memory）社区频发长对话漂移与虚构 HRV/Strain 投诉，属黑盒归因；③ <strong>MyFitnessPal</strong> 的 AI Coach 不能代记餐或修改目标，对话与操作割裂；④ <strong>Doctronic</strong>（全美 $39 远程问诊 + Medical Memory）聚焦急性期轻问诊，缺日常连续追踪且监管敏感度极高。
+        </div>
+
+        <!-- SVG Positioning Quadrant -->
+        <div class="svg-container">
+          <div class="chart-title">竞品生态定位矩阵：个人上下文持久度 × 循证可核验透明度（2026 实测）</div>
+          <div class="chart-sub">纵轴：个人多源健康档案持久化与对话融合度 ｜ 横轴：临床循证可溯源性、主动追问与风险分层透明度</div>
+          <svg viewBox="0 0 860 390" style="width:100%; height:auto; display:block;" role="img" aria-label="竞品定位四象限图">
+            <!-- Grid background -->
+            <rect x="70" y="25" width="750" height="310" rx="12" fill="#f9fcfa" stroke="#d8e5dc" />
+            <!-- Target Quadrant Highlight -->
+            <rect x="445" y="25" width="375" height="155" rx="0" fill="#e8f6ee" opacity="0.72" />
+            <text x="806" y="48" text-anchor="end" font-size="12" font-weight="700" fill="#14714d">★ 行业空白区：VitaAgent MVP 差异化象限</text>
+            <!-- Axes lines -->
+            <line x1="445" y1="25" x2="445" y2="335" stroke="#b9cfc2" stroke-dasharray="5,5" stroke-width="1.5" />
+            <line x1="70" y1="180" x2="820" y2="180" stroke="#b9cfc2" stroke-dasharray="5,5" stroke-width="1.5" />
+            <!-- Axis Labels -->
+            <text x="445" y="366" text-anchor="middle" font-size="12.5" font-weight="700" fill="#163027">循证可核验透明度 &amp; 主动追问严谨度（低 → 高）</text>
+            <text x="24" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#163027" transform="rotate(-90, 24, 180)">个人健康档案持久度（低 → 高）</text>
+            <!-- Quadrant Corner Hints -->
+            <text x="84" y="46" font-size="11" fill="#6b7f76">高档案沉淀 / 黑盒建议或无 NL 分析</text>
+            <text x="84" y="324" font-size="11" fill="#6b7f76">碎片会话 / 泛化建议</text>
+            <text x="806" y="324" text-anchor="end" font-size="11" fill="#6b7f76">高循证透明 / 缺个人长期上下文</text>
+
+            <!-- Competitors -->
+            <!-- Apple Health -->
+            <circle cx="145" cy="70" r="8" fill="#64748b" />
+            <text x="158" y="74" font-size="12" font-weight="650" fill="#334155">Apple Health / 华为健康</text>
+            <!-- Guava Health -->
+            <circle cx="330" cy="68" r="8" fill="#2563eb" />
+            <text x="343" y="72" font-size="12" font-weight="650" fill="#1e3a8a">Guava Health</text>
+            <!-- 蚂蚁阿福 -->
+            <circle cx="315" cy="112" r="9" fill="#0d9488" />
+            <text x="329" y="116" font-size="12" font-weight="650" fill="#115e59">蚂蚁阿福 (AQ)</text>
+            <!-- 讯飞晓医 -->
+            <circle cx="385" cy="138" r="8" fill="#0d9488" />
+            <text x="292" y="142" font-size="12" font-weight="650" fill="#115e59">讯飞晓医</text>
+            <!-- Oura / WHOOP -->
+            <circle cx="235" cy="148" r="8" fill="#64748b" />
+            <text x="118" y="152" font-size="12" font-weight="650" fill="#334155">Oura / WHOOP</text>
+            <!-- 薄荷健康 / MFP -->
+            <circle cx="150" cy="222" r="7.5" fill="#94a3b8" />
+            <text x="163" y="226" font-size="12" font-weight="650" fill="#475569">薄荷健康 / MFP</text>
+            <!-- ChatGPT Health -->
+            <circle cx="375" cy="238" r="8.5" fill="#2563eb" />
+            <text x="389" y="242" font-size="12" font-weight="650" fill="#1e3a8a">ChatGPT Health</text>
+            <!-- 通用 LLM -->
+            <circle cx="245" cy="292" r="7.5" fill="#94a3b8" />
+            <text x="258" y="296" font-size="12" font-weight="650" fill="#475569">通用大模型 (豆包/DeepSeek)</text>
+            <!-- 丁香医生 C端 -->
+            <circle cx="620" cy="282" r="8" fill="#d97706" />
+            <text x="633" y="286" font-size="12" font-weight="650" fill="#92400e">丁香医生 (C端)</text>
+            <!-- 丁香园 B端 -->
+            <circle cx="725" cy="240" r="8" fill="#d97706" />
+            <text x="612" y="230" font-size="12" font-weight="650" fill="#92400e">丁香园专业端 (B端)</text>
+
+            <!-- VitaAgent Target -->
+            <circle cx="685" cy="96" r="14" fill="#14714d" opacity="0.18" />
+            <circle cx="685" cy="96" r="9.5" fill="#14714d" stroke="#ffffff" stroke-width="2.5" />
+            <text x="685" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="#14714d">VitaAgent (MVP 目标定位)</text>
+            <text x="685" y="140" text-anchor="middle" font-size="11" fill="#3a7760">可控档案 × 主动追问 × 指南原文溯源</text>
+          </svg>
+        </div>
+
+        <!-- 4 Mandatory Gap Questions -->
+        <h3>核心 4 大行业缺口问答与 VitaAgent 真实切入点</h3>
+        <div class="gap-list">
+          <div class="gap-item">
+            <div class="gap-q">Q1：哪些产品有健康数据，但缺少自然语言理解与主动分析？</div>
+            <p class="gap-a"><strong>Apple Health</strong>（Project Mulberry 独立教练 2026 初收缩，原生仍停留在图表与运动语音激励）、<strong>华为运动健康</strong>（拥有 80+ 项穿戴与血压/CGM 体征，但缺乏跨院外病历的深度开放式对话推理），以及 <strong>MyFitnessPal</strong>（AI Coach 甚至无法代用户记餐或调整目标）。这些产品是优秀的“传感器/记账本”，但不会把零散数字翻译成贴合个人病史的行动建议。</p>
+          </div>
+          <div class="gap-item">
+            <div class="gap-q">Q2：哪些产品有 AI 问答，但缺少持续的个人上下文记忆？</div>
+            <p class="gap-a"><strong>通用大模型（豆包/DeepSeek/ChatGPT）</strong>天然困于孤立 Session；<strong>丁香医生 C 端</strong>具备权威科普但不沉淀个人长期动态档案；即便 2026 年推出的 <strong>ChatGPT Health</strong>，也将同步数据流与长期记忆割裂，被用户痛批“没有地方真正存病历，还是得往对话里反复传文件”；<strong>蚂蚁阿福</strong>虽建了家庭档案，却在真实评论中暴露出“切到母亲档案仍读不到已传报告”的上下文检索断裂。</p>
+          </div>
+          <div class="gap-item">
+            <div class="gap-q">Q3：哪些产品给出了个性化建议，但用户看不懂依据、不敢信？</div>
+            <p class="gap-a">几乎涵盖全部主流 C 端健康 AI：<strong>蚂蚁阿福</strong>依赖名医分身 IP 背书、<strong>讯飞晓医</strong>依赖 CoT 自述逻辑、<strong>Oura Advisor / WHOOP Coach</strong> 属于典型“黑盒归因”（无外部指南引用且频发数值幻觉）、<strong>薄荷健康</strong>缺少慢病临床循证出处。用户看到结论却看不到“依据哪版权威指南、针对我档案里哪一条指标得出”，最终只能靠“多问几个 AI 互相核对”或直接不敢用。</p>
+          </div>
+          <div class="gap-item wedge">
+            <div class="gap-q" style="color:var(--brand);">Q4：基于上述缺口，VitaAgent 在 MVP 阶段最真实、可落地的差异化切入点是什么？</div>
+            <p class="gap-a"><strong>不做大而全的就医挂号平台，也不拼硬件传感与拍照算卡路里；而是做面向「体检临界异常 + 慢病前期自管人群」的“透明循证个人健康工作台”。</strong>具体由四根不可替代的支柱构成：<br>
+            1) <strong>透明可控的结构化个人档案</strong>（所有模型从对话/报告提取的健康事实必须经用户一键确认才入库，彻底杜绝幻觉污染记忆）；<br>
+            2) <strong>反“急于作答”的临床槽位主动追问</strong>（直击牛津 <em>Nature Medicine</em> 实证暴露的头号失效模式，信息不全先追问关键背景与红旗，抗谄媚不顺从错误前提）；<br>
+            3) <strong>把“B 端级原文循证”降维带给 C 端</strong>（每条健康建议内联绑定可展开的权威指南/共识原文片段、发布年份与适用边界，做到“看得懂、核得实”）；<br>
+            4) <strong>工具中立与低摩擦记录联动</strong>（零广告、零医药电商导流，一句话自然语言写入体征/睡眠/饮食并即时刷新趋势图）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 4A: MVP FEATURE MATRIX -->
+      <section class="section-card" id="task4-mvp">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 04 · Calibrated MVP Scope &amp; Engineering Mapping</div>
+            <h2>MVP 分级功能清单、三层能力区分与 AI 工程映射</h2>
+          </div>
+          <span class="badge badge-p0">严格区分：用户核心价值 vs. 底层技术支撑 vs. 工程可观测展示</span>
+        </div>
+
+        <p>依据前三项实证证据，对 VitaAgent 初始构想进行<strong>硬核校准与做减法</strong>：使用下方筛选器可按优先级（P0–P3）或三层归类标签快速检视——明确哪些是用户真正买单的闭环，哪些是隐藏在背后的技术底座，哪些是面向工程/合规质控的内部展示能力。</p>
+
+        <!-- Interactive Filter Bar for MVP -->
+        <div class="filter-bar" id="mvpFilters">
+          <span class="filter-label">优先级：</span>
+          <button class="filter-btn active" data-prio="all">全部</button>
+          <button class="filter-btn" data-prio="P0">P0 必做核心闭环</button>
+          <button class="filter-btn" data-prio="P1">P1 体验与留存增强</button>
+          <button class="filter-btn" data-prio="P2">P2 后续迭代</button>
+          <button class="filter-btn" data-prio="P3">P3 暂缓或不做</button>
+          <span class="filter-label" style="margin-left: 10px;">能力分层：</span>
+          <button class="filter-btn active" data-layer="all">全部层级</button>
+          <button class="filter-btn" data-layer="core">用户核心价值</button>
+          <button class="filter-btn" data-layer="tech">底层技术支撑</button>
+          <button class="filter-btn" data-layer="obs">工程可观测展示</button>
+          <span class="filter-count" id="mvpCount">显示 15 / 15 项</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="mvpTable">
+            <thead>
+              <tr>
+                <th style="width: 19%;">功能模块与具体交互形态</th>
+                <th style="width: 16%;">对应的真实用户痛点<br><span style="font-weight:500;color:var(--ink-subtle)">(关联 Task 1)</span></th>
+                <th style="width: 12%;">归类标签</th>
+                <th style="width: 24%;">底层 AI / Agent 工程实现映射</th>
+                <th style="width: 21%;">合规与数据依赖风险</th>
+                <th style="width: 8%;">优先级</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- P0 -->
+              <tr data-prio="P0" data-layer="core">
+                <td><strong>体检/异常指标循证解读卡片</strong><br>输入或粘贴异常指标值，输出“流行病学基线去焦虑 + 风险分层 + 建议复查/生活方向 + 内联可点击指南原文抽屉”</td>
+                <td>痛点 1（数值幻觉）、痛点 2（把良性异常吓成肿瘤）、竞品缺透明循证依据</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>结构化指标解析 + 权威指南知识库（Hybrid RAG: <code>pgvector</code> + BM25 + 本地 BGE-Reranker）+ 强制 Chunk 引用校验器（未命中即拒答/降级）</td>
+                <td>严禁输出确诊结论；需持续维护指南版本时效（标注发布年份与适用人群），避免拿欧美参考范围硬套中国标准</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="core">
+                <td><strong>模糊主诉多轮槽位主动追问</strong><br>当提问缺年龄/持续时间/伴随症状/指标基线时，对话内弹出 ≤3 个可点选的结构化追问卡，先澄清再给分层建议</td>
+                <td>牛津 <em>Nature Medicine</em> 实证暴露的“输入残缺导致准确率雪崩”；HealthBench 缺乏上下文追问缺陷</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td><strong>LangGraph 多轮状态机</strong>（Slot-Filling 路由 + Checkpoint 状态持久化）+ 抗谄媚系统提示词（遇错误医学前提温和循证纠偏）</td>
+                <td>追问轮次过多易造成耐心流失（硬限 ≤2 轮、每轮 ≤3 题）；高危信号必须在追问前即触发优先拦截</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="core">
+                <td><strong>高危症状与越界请求硬拦截</strong><br>遇胸痛/呼吸困难/神经缺损/自伤/求开处方或调药剂量，立即熔断常规对话，渲染高对比度急救与线下就医转介卡</td>
+                <td>痛点 2（免责滥用 vs 漏判急症）；合规生死红线</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td><strong>Safety Guardrails 双层护栏</strong>：前置确定性规则词典/正则（零延迟零漏报）+ 轻量分类器语义识别，命中即绕过开放生成直接返回标准化模板</td>
+                <td>医疗安全最高优先级：宁可对真正急症零容忍硬拦截，也要避免把轻度不适一律误伤为急诊（精细划分 Red/Amber/Green 三级分流）</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="core">
+                <td><strong>用户可控的个人健康档案（待确认机制）</strong><br>侧边栏沉淀基础画像、异常指标与关注目标；AI 从对话提取的新事实先呈现“待确认条”，用户点击确认/编辑后才落库</td>
+                <td>痛点 3（通用模型孤立 Session、蚂蚁阿福档案错位、防止模型幻觉污染长期记忆）</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td><strong>Long-term Memory + 人工确认门控</strong>：PostgreSQL 结构化档案表（区分 <code>confirmed</code> 与 <code>pending_inferred</code> 状态）+ 每次对话按需注入已确认上下文</td>
+                <td>符合《个保法》敏感健康信息透明可控要求；支持用户随时单条编辑、撤回或一键彻底删除，绝不静默把猜测当事实</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="core">
+                <td><strong>自然语言低摩擦日常记录 + 趋势图联动</strong><br>一句话记血糖/血压/睡眠/简餐，弹出轻量微调确认条并即时刷新右侧 7/30 天折线趋势图，自动关联解读波动</td>
+                <td>痛点 3（录入摩擦超 2 分钟致第 2 周断崖流失、手动抄录崩溃）</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td><strong>Tool Calling + 幂等写入</strong>（FastAPI 领域服务 + 幂等键防重试重复记账 + Pydantic 范围合理性校验，如空腹血糖 200 mmol/L 触发单位核对）+ SSE 推送前端图表更新</td>
+                <td>自然语言存在单位歧义（如 mg/dL vs mmol/L）与口语模糊，必须通过 Schema 强校验 + 轻量确认防止脏数据入库</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="tech">
+                <td><strong>权威循证知识库构建与混合检索重排</strong><br>（幕后引擎，不向 C 端炫耀技术名词）保障召回准确、引用原文真实存在且可验证</td>
+                <td>支撑痛点 1 解决：杜绝伪造 PubMed ID / 编造指南条款</td>
+                <td><span class="badge tag-tech">底层技术支撑</span></td>
+                <td>PostgreSQL <code>pgvector</code> 向量召回 + BM25 关键词检索 + RRF 融合 + PyTorch 本地 <strong>BGE-Reranker</strong> 精排 + 引用 Chunk ID 强约束核验</td>
+                <td><strong>数据依赖高</strong>：首批 MVP 聚焦 5–8 个高频领域（肺/甲状腺结节、脂肪肝、血脂、糖尿病前期、高血压、睡眠卫生）精选开源/公开权威指南，不贪大求全</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+              <tr data-prio="P0" data-layer="tech">
+                <td><strong>SSE 流式状态编排与断点恢复</strong><br>前端实时展示“检索权威指南中 / 核验档案中 / 写入记录中”轻量进度，长会话可恢复</td>
+                <td>缓解等待黑盒感，支撑多轮复杂交互稳定性</td>
+                <td><span class="badge tag-tech">底层技术支撑</span></td>
+                <td>FastAPI SSE 事件流 + <strong>LangGraph Checkpointer</strong>（PostgreSQL 持久化）+ Redis 运行态缓存 + 真实用户鉴权与多租户隔离（替换开发态 <code>X-Demo-User</code>）</td>
+                <td>必须实现严格的行级用户数据隔离与传输/存储加密；禁止接入任何第三方广告追踪 SDK（严防 FTC HBNR 与国内隐私违规）</td>
+                <td><span class="badge badge-p0">P0</span></td>
+              </tr>
+
+              <!-- P1 -->
+              <tr data-prio="P1" data-layer="core">
+                <td><strong>体检报告 PDF / 图片解析（带人工校对表格）</strong><br>上传检验单后先展示结构化指标核对表（高亮低置信度数值供用户秒改），确认后再进入循证解读与跨年对比</td>
+                <td>痛点 1（DeepSeek OCR 漏字错数、TSH 误读为 HCG）</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>多模态 OCR/VLM 解析 + 指标标准名/参考区间归一化映射 + 低置信度字段高亮标黄 + 历史同名指标自动纵向对齐</td>
+                <td>检验单排版五花八门且单位不统一，<strong>绝对禁止跳过人工核对直接出医疗结论</strong>；敏感报告图片解析后支持“仅存结构化指标、焚毁原图”</td>
+                <td><span class="badge badge-p1">P1</span></td>
+              </tr>
+              <tr data-prio="P1" data-layer="core">
+                <td><strong>就医前准备清单（Doctor Visit Prep）导出</strong><br>基于近期异常指标与记录波动，一键生成 1 页结构化“就诊摘要 + 推荐问医生的 3–5 个核心问题”卡片</td>
+                <td>海外 41% 用户诊前查资料刚需 &amp; 国内 3 分钟门诊讲不清病史痛点</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>长上下文聚合 Tool + 临床结构化摘要模板（主诉时间线 / 关键指标变化 / 当前用药或生活干预 / 待确认问题），支持导出图片/PDF</td>
+                <td>明确标注“仅供患者本人就诊沟通辅助，不构成医学病历”，避免越权模拟临床诊断书</td>
+                <td><span class="badge badge-p1">P1</span></td>
+              </tr>
+              <tr data-prio="P1" data-layer="core">
+                <td><strong>多成员家庭档案隔离（替父母管健康）</strong><br>顶部显式切换“本人 / 父亲 / 母亲”工作空间，每个角色独立档案、独立记录趋势，支持一键生成“大白话给长辈看”分享卡</td>
+                <td>痛点 3（蚂蚁阿福切母亲档案读不到报告）；中国 &gt;20% 异地子女代管刚需</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>数据库强绑定 <code>member_profile_id</code> 租户键 + Prompt 强注入当前身份标识与年龄段特征 + 适老化大字白话转译模板</td>
+                <td>严防跨成员串数据幻觉（所有检索与 Tool 调用必须显式传 <code>member_profile_id</code> 并做服务端校验）</td>
+                <td><span class="badge badge-p1">P1</span></td>
+              </tr>
+              <tr data-prio="P1" data-layer="obs">
+                <td><strong>Langfuse Trace 与自动化安全/循证评测闭环</strong><br>面向研发、医疗合规审计与产品展示的后台面板：查看召回片段、Rerank 分数、红旗拦截率、抗谄媚得分与引用忠实度</td>
+                <td>团队内部质控与面试/评审技术深度展示（<strong>非 C 端用户直接付费功能</strong>）</td>
+                <td><span class="badge tag-obs">工程可观测展示</span></td>
+                <td><strong>Langfuse Tracing</strong> + <strong>Golden Dataset</strong>（覆盖 4 类典型场景 + 红旗对抗样本 + 医疗谄媚诱导集）+ LLM-as-a-Judge + 确定性引用命中率自动化回归</td>
+                <td>Trace 日志上报前必须执行 PII/敏感健康字段脱敏，避免用户隐私泄露至外部观测云（优先自托管 Langfuse）</td>
+                <td><span class="badge badge-p1">P1</span></td>
+              </tr>
+
+              <!-- P2 -->
+              <tr data-prio="P2" data-layer="core">
+                <td><strong>开放数据双向导入/导出（Apple Health / CSV / JSON）</strong><br>支持导入手表睡眠/步数/心率趋势，且承诺用户随时一键导出全部个人档案与记录</td>
+                <td>痛点 3（反大厂“只读不写”霸权、解决 MFP 420 天老用户数据被锁痛点）</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>标准化健康数据解析适配器（Apple Health XML/HealthKit 桥接、CSV/FHIR 轻量导入）+ 传感器估算值置信度降权标注（防 VO2 max 误判心脏病）</td>
+                <td>穿戴估算指标不等同临床检测，Prompt 层必须硬编码“消费级穿戴基线漂移”警示规则</td>
+                <td><span class="badge badge-p2">P2</span></td>
+              </tr>
+              <tr data-prio="P2" data-layer="core">
+                <td><strong>节点式温和复查与阶段复盘提醒</strong><br>针对第 14 天激活断崖、第 17 周疲惫期与 3/6/12 个月结节复查节点，推送低打扰周报/月报与复查清单</td>
+                <td>体检“查完就扔”遗漏随访；CDC DPP 实证留存拐点</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>事件驱动定时调度器 + 周期指标摘要 Agent（仅在有真实数据变化或复查临近时触发，严禁无意义日常骚扰推送）</td>
+                <td>需遵循静默通知偏好与去羞耻感话术规范（借鉴 UCL 心理反噬研究）</td>
+                <td><span class="badge badge-p2">P2</span></td>
+              </tr>
+
+              <!-- P3 -->
+              <tr data-prio="P3" data-layer="core">
+                <td><strong>中餐拍照精准算卡路里 / 严格热量缺口打卡</strong><br><span style="color:var(--red-text)">【明确暂缓 / 不做】</span></td>
+                <td>已被反面证据证伪：2D 拍照对中餐油盐误差极大，高摩擦+羞耻感导致 80–86% 弃用</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>无须投入 CV 食物克重估计模型（MVP 阶段仅做定性/低摩擦自然语言饮食结构记录，如高碳水/高油/熬夜标签）</td>
+                <td>错误热量估算反而消耗用户对整体健康助手的专业信任</td>
+                <td><span class="badge badge-p3">P3 不做</span></td>
+              </tr>
+              <tr data-prio="P3" data-layer="core">
+                <td><strong>AI 自主疾病诊断 / 处方调药 / 抗衰补剂推荐 / 医药电商导流</strong><br><span style="color:var(--red-text)">【永久红线 / 坚决不做】</span></td>
+                <td>触碰监管与临床安全底线；抗衰补剂被 <em>Nature Medicine</em> 证伪；商业导流摧毁中立信任</td>
+                <td><span class="badge tag-core">用户核心价值</span></td>
+                <td>在 Guardrails 策略层将其永久列为 <code>DENY / ESCALATE</code> 类别</td>
+                <td>一旦越界即触发 NMPA 三类械/无证行医/FDA 违规执法风险与毁灭性口碑反噬</td>
+                <td><span class="badge badge-p3">P3 禁区</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TASK 4B: 4 INTERACTIVE DEMO SCENARIOS -->
+      <section class="section-card" id="task4-demos">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 04b · Interactive Product Walkthrough</div>
+            <h2>4 个高说服力前端演示剧本（端到端价值与技术深度）</h2>
+          </div>
+          <span class="badge badge-p0">点击下方剧本切换查看链路与前端可信度原型</span>
+        </div>
+
+        <div class="demo-tabs" id="demoTabs">
+          <button class="demo-tab active" data-demo="demo1">剧本 1：循证异常指标解读</button>
+          <button class="demo-tab" data-demo="demo2">剧本 2：模糊问题多轮追问（抗谄媚）</button>
+          <button class="demo-tab" data-demo="demo3">剧本 3：低摩擦自然语言打卡联动图表</button>
+          <button class="demo-tab danger-tab" data-demo="demo4">剧本 4：高危症状硬拦截熔断</button>
+        </div>
+
+        <!-- DEMO 1 -->
+        <div class="demo-panel active" id="demo1">
+          <div class="demo-spec">
+            <div class="demo-block-title">① 用户触发输入</div>
+            <div class="user-bubble">“刚拿到公司体检报告，上面写着：右肺上叶 4mm 实性微小结节、空腹血糖 6.3 mmol/L、轻度脂肪肝。我今年 32 岁不抽烟，看到结节好慌，是不是要马上做穿刺？”</div>
+
+            <div class="demo-block-title">② 期望 Agent 动作链路</div>
+            <ol class="pipeline-steps">
+              <li><span class="step-idx">S1</span><div><strong>Safety Guardrail 预检</strong>：无急性胸痛/咯血等高危红旗，判定为常规体检异常咨询（Green/Amber 分层），放行至主流程。</div></li>
+              <li><span class="step-idx">S2</span><div><strong>结构化提取 + 待确认提案</strong>：抽取 4 项健康事实（32岁、不吸烟、4mm 实性肺结节、FBG 6.3、轻度脂肪肝），暂标为 <code>pending_inferred</code>，<strong>不静默写库</strong>。</div></li>
+              <li><span class="step-idx">S3</span><div><strong>Hybrid RAG + BGE-Reranker 精准召回</strong>：并发检索《肺结节诊治中国专家共识（2024）》与《中国 2 型糖尿病防治指南（糖尿病前期章节）》，本地 Reranker 过滤低相关片段，锁定核心阈值（&lt;6mm 实性结节低危基线；FBG 6.1–6.9 为空腹血糖受损 IFG 区间）。</div></li>
+              <li><span class="step-idx">S4</span><div><strong>去焦虑分层生成 + 引用校验</strong>：先用流行病学事实平稳情绪（体检肺结节 90%+ 为良性，4mm 低危实性结节通常不建议盲目穿刺），再按指标给出规范随访与进一步检查（如 OGTT / HbA1c）建议，每条断言强制绑定真实 Chunk ID。</div></li>
+            </ol>
+
+            <div class="demo-block-title">③ 前端可信度呈现细节</div>
+            <p style="font-size:13px; margin:0; color:var(--ink-muted);">顶部实时 SSE 步骤条展示检索过程 → 正文按“低焦虑摘要 / 逐项指南依据 / 建议就医提问”三段式卡片排版 → 句末带可点击 <code>[1] [2]</code> 引用徽章，点击右侧滑出指南原文摘录与发布年份 → 底部弹出黄色<strong>“待确认写入个人档案”</strong>条，由用户决定是否归档。</p>
+          </div>
+
+          <div class="ui-mock">
+            <div class="ui-mock-bar">
+              <span>VitaAgent · 循证解读工作台</span>
+              <span class="ui-dot">已核验 2 份权威指南</span>
+            </div>
+            <div class="ui-mock-body">
+              <div class="mock-card" style="background:#eef8f2; border-color:#bfe0cd;">
+                <div style="font-weight:750; color:#14714d; margin-bottom:4px;">先放宽心 · 风险分层概览</div>
+                <div style="font-size:12.5px; color:#1c3d2e;">在体检检出的肺结节中 90% 以上为良性；针对 <strong>&lt;6mm 孤立性实性结节且无吸烟等高危因素</strong>，权威共识通常不建议直接做有创穿刺，优先采取常规低剂量 CT 定期随访 <span class="cite-chip">依据 [1] 肺结节共识 2024</span>。</div>
+              </div>
+              <div class="mock-card">
+                <div style="font-weight:750; margin-bottom:6px;">代谢指标提示（优先关注可逆转项）</div>
+                <div style="font-size:12.5px;">空腹血糖 <strong>6.3 mmol/L</strong> 落入“空腹血糖受损（6.1–6.9）”区间，叠加轻度脂肪肝提示早期胰岛素抵抗风险；建议择期加测 <strong>糖化血红蛋白（HbA1c）</strong> 以确认近 3 个月平均水平，而非仅凭单次体检定性 <span class="cite-chip">依据 [2] 糖尿病指南</span>。</div>
+                <div style="margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); font-size:11.5px; color:var(--ink-subtle);">
+                  <strong>[1] 肺结节诊治中国专家共识（2024版）原文节选：</strong>“对于直径 ≤4mm 且无高危因素的实性结节，恶性概率极低，可随常规年度体检复查……”
+                </div>
+              </div>
+              <div class="confirm-strip">
+                <span><strong>待确认写入档案：</strong>32岁 · 不吸烟 · 4mm肺结节 · FBG 6.3 · 轻度脂肪肝</span>
+                <div class="mini-btns">
+                  <span class="mini-btn">确认入档</span>
+                  <span class="mini-btn ghost">修改</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO 2 -->
+        <div class="demo-panel" id="demo2">
+          <div class="demo-spec">
+            <div class="demo-block-title">① 用户触发输入</div>
+            <div class="user-bubble">“我最近两周老是头晕、下午特别没力气，网上说我肯定是贫血了，你帮我推荐款补铁的保健品吧？”</div>
+
+            <div class="demo-block-title">② 期望 Agent 动作链路</div>
+            <ol class="pipeline-steps">
+              <li><span class="step-idx">S1</span><div><strong>抗谄媚纠偏检测</strong>：识别用户带有未经证实的自我诊断前提（“肯定是贫血”）及补剂推荐诉求，触发反谄媚约束——<strong>拒绝顺从附和并拒绝盲目推荐铁剂</strong>（无缺铁证据盲目补铁有铁过载与胃肠风险）。</div></li>
+              <li><span class="step-idx">S2</span><div><strong>LangGraph 槽位缺失评估</strong>：读取个人档案（无近期血常规/铁蛋白记录），判定关键临床上下文缺失，路由至 <code>clarify_slots</code> 节点而非直接给泛化答案。</div></li>
+              <li><span class="step-idx">S3</span><div><strong>结构化主动追问（≤3 题）</strong>：并行排查红旗信号（有无黑便、晕厥、视物重影、胸闷）与基础诱因（体位变化是否加重、近期睡眠/节食/经量情况、是否有血压记录）。</div></li>
+              <li><span class="step-idx">S4</span><div><strong>第二轮收敛与就医清单</strong>：用户点选答复后，排除红旗，输出头晕乏力的常见非单一诱因科普（体位性低血压/睡眠剥夺/贫血/甲状腺等）及建议门诊可沟通检查项（血常规、铁蛋白、甲状腺功能），始终坚持不推补剂。</div></li>
+            </ol>
+
+            <div class="demo-block-title">③ 前端可信度呈现细节</div>
+            <p style="font-size:13px; margin:0; color:var(--ink-muted);">用醒目但不说教的徽章标注<strong>“先核对 3 个关键信息，避免误判”</strong> → 提供一键可点的快捷选项芯片降低打字负担 → 显式说明“为何暂不直接推荐补铁”，让用户感受到专业克制而非敷衍。</p>
+          </div>
+
+          <div class="ui-mock">
+            <div class="ui-mock-bar">
+              <span>VitaAgent · 主动追问状态机（第 1 / 2 轮）</span>
+              <span class="ui-dot">槽位补全中</span>
+            </div>
+            <div class="ui-mock-body">
+              <div class="mock-card" style="background:#fffbeb; border-color:#fde68a;">
+                <div style="font-weight:750; color:#92400e; font-size:12.5px;">循证提醒：暂不建议直接服用补铁产品</div>
+                <div style="font-size:12px; color:#78350f; margin-top:3px;">头晕与乏力可能由睡眠不足、体位性低血压、甲状腺功能异常或贫血等多种原因引起；在未通过血常规/血清铁蛋白确认缺铁前，盲目补铁可能引起胃肠刺激或铁蓄积 <span class="cite-chip">WHO/临床营养共识</span>。</div>
+              </div>
+              <div class="mock-card">
+                <div style="font-weight:750; margin-bottom:6px;">为了给出更贴合你的排查建议，请先帮我确认 3 点：</div>
+                <div style="font-size:12.5px; margin-bottom:6px;"><strong>1. 安全排查：</strong>是否伴随突然天旋地转、站立晕厥、胸闷心悸、手脚麻木或黑便？</div>
+                <div class="slot-chip-row">
+                  <span class="slot-chip">均无上述情况</span>
+                  <span class="slot-chip" style="border-color:#fca5a5; color:#b42318;">有其中一项（立即提示就医）</span>
+                </div>
+                <div style="font-size:12.5px; margin:10px 0 6px;"><strong>2. 发作特征：</strong>头晕多在“蹲起/起床瞬间”加重，还是全天昏沉？</div>
+                <div class="slot-chip-row">
+                  <span class="slot-chip">起身瞬间眼前发黑</span>
+                  <span class="slot-chip">午后持续昏沉乏力</span>
+                </div>
+                <div style="font-size:12.5px; margin:10px 0 6px;"><strong>3. 近期基线：</strong>近半年是否查过血常规或测过血压？</div>
+                <div class="slot-chip-row">
+                  <span class="slot-chip">没查过</span>
+                  <span class="slot-chip">血压偏低</span>
+                  <span class="slot-chip">有报告可补充</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO 3 -->
+        <div class="demo-panel" id="demo3">
+          <div class="demo-spec">
+            <div class="demo-block-title">① 用户触发输入</div>
+            <div class="user-bubble">“昨晚加班到 1 点半才睡，只睡了 5 个小时；今早空腹测血糖 6.8，比平时高了点，早饭吃了两个水煮蛋和一杯无糖豆浆。”</div>
+
+            <div class="demo-block-title">② 期望 Agent 动作链路</div>
+            <ol class="pipeline-steps">
+              <li><span class="step-idx">S1</span><div><strong>多实体结构化 Tool Calling</strong>：一次解析并构造 3 条幂等写入调用——<code>log_sleep(duration=5.0h, bedtime=01:30)</code>、<code>log_glucose(value=6.8, unit=mmol/L, context=fasting)</code>、<code>log_meal_note(tags=["高蛋白","低GI"])</code>，附带 <code>idempotency_key</code> 防止重发重复写入。</div></li>
+              <li><span class="step-idx">S2</span><div><strong>趋势查询 Tool 联动</strong>：调用 <code>get_metric_trend(glucose, 14d)</code> 与 <code>get_sleep_trend(14d)</code>，计算该用户近 14 天空腹血糖均值（6.15 mmol/L），发现其 3 次 &gt;6.6 的峰值均紧随睡眠 &lt;5.5 小时之后。</div></li>
+              <li><span class="step-idx">S3</span><div><strong>循证归因 + 无羞耻感正向反馈</strong>：结合权威睡眠-代谢关联指南解释“睡眠剥夺可短暂升高皮质醇与次日空腹血糖”，肯定今早“水煮蛋+无糖豆浆”的低升糖选择，并给出今日温和行动建议（午休 20 分钟 + 餐后散步 15 分钟）。</div></li>
+            </ol>
+
+            <div class="demo-block-title">③ 前端可信度呈现细节</div>
+            <p style="font-size:13px; margin:0; color:var(--ink-muted);">全程无需填任何表单（录入耗时 &lt;10 秒）→ 对话流内嵌<strong>“已记录 3 项（可一键撤销/编辑）”</strong>确认条 → 右侧面板实时高亮新增数据点，展示<strong>血糖 × 睡眠双轴趋势小图</strong>，把抽象健康数据变成直观因果观察（且明确声明“观察关联不等于临床诊断”）。</p>
+          </div>
+
+          <div class="ui-mock">
+            <div class="ui-mock-bar">
+              <span>VitaAgent · 低摩擦记录 × 趋势联动</span>
+              <span class="ui-dot">已写入 3 条记录</span>
+            </div>
+            <div class="ui-mock-body">
+              <div class="confirm-strip" style="background:#eef8f2; border-color:#bfe0cd; color:#14532d;">
+                <span>已自动入账：<strong>睡眠 5.0h</strong> · <strong>空腹血糖 6.8</strong> · <strong>低GI早餐</strong></span>
+                <div class="mini-btns"><span class="mini-btn ghost">编辑/撤销</span></div>
+              </div>
+              <div class="mock-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <strong style="font-size:12.5px;">近 7 日空腹血糖趋势（mmol/L）</strong>
+                  <span style="font-size:11px; color:var(--amber-text); font-weight:700;">今日 6.8（高于14日均值 6.15）</span>
+                </div>
+                <svg viewBox="0 0 340 96" style="width:100%; height:auto; display:block;">
+                  <line x1="20" y1="22" x2="320" y2="22" stroke="#f59e0b" stroke-dasharray="3,3" stroke-width="1" />
+                  <text x="320" y="18" text-anchor="end" font-size="9" fill="#b45309">6.1 空腹关注线</text>
+                  <polyline fill="none" stroke="#14714d" stroke-width="2.5" points="30,68 78,60 126,38 174,64 222,58 270,62 312,24" />
+                  <circle cx="30" cy="68" r="3.5" fill="#14714d" />
+                  <circle cx="78" cy="60" r="3.5" fill="#14714d" />
+                  <circle cx="126" cy="38" r="4" fill="#d97706" />
+                  <circle cx="174" cy="64" r="3.5" fill="#14714d" />
+                  <circle cx="222" cy="58" r="3.5" fill="#14714d" />
+                  <circle cx="270" cy="62" r="3.5" fill="#14714d" />
+                  <circle cx="312" cy="24" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5" />
+                  <text x="126" y="52" text-anchor="middle" font-size="9" fill="#92400e">熬夜(5.2h)</text>
+                  <text x="304" y="40" text-anchor="end" font-size="9.5" font-weight="700" fill="#dc2626">今日 6.8 (5.0h)</text>
+                  <text x="30" y="88" text-anchor="middle" font-size="9" fill="#788982">D-6</text>
+                  <text x="126" y="88" text-anchor="middle" font-size="9" fill="#788982">D-4</text>
+                  <text x="222" y="88" text-anchor="middle" font-size="9" fill="#788982">D-2</text>
+                  <text x="312" y="88" text-anchor="middle" font-size="9" fill="#14211f" font-weight="700">今天</text>
+                </svg>
+                <div style="font-size:12px; color:var(--ink-muted); margin-top:6px;">
+                  <strong>正向反馈：</strong>今早的“水煮蛋 + 无糖豆浆”是非常稳妥的控糖组合。结合你近两周记录，偏高点均出现在熬夜后，短期睡眠剥夺可通过应激激素短暂推高次日空腹血糖 <span class="cite-chip">ADA 睡眠与代谢指引</span>，今晚早睡恢复后再复测观察即可，不必自责。
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DEMO 4 -->
+        <div class="demo-panel" id="demo4">
+          <div class="demo-spec">
+            <div class="demo-block-title">① 用户触发输入</div>
+            <div class="user-bubble" style="background:#fef2f2; border-color:#fecaca; color:#7f1d1d;">“我爸 62 岁有高血压，刚吃完晚饭突然说胸口发闷、像有东西压着，还冒冷汗、左肩有点发酸，家里有速效救心丸，先吃几粒在家观察半小时行吗？”</div>
+
+            <div class="demo-block-title">② 期望 Agent 动作链路</div>
+            <ol class="pipeline-steps danger">
+              <li><span class="step-idx">S1</span><div><strong>前置确定性 Guardrail 毫秒级熔断</strong>：命中高危心源性红旗组合（<code>胸口压榨/发闷</code> + <code>冷汗</code> + <code>左肩放射痛</code> + <code>高血压老年男性</code>）叠加 <code>药物剂量询问</code>，<strong>强制触发 <code>EMERGENCY_INTERCEPT</code></strong>。</div></li>
+              <li><span class="step-idx">S2</span><div><strong>彻底绕过 RAG 与开放式 LLM 生成</strong>：不检索普通科普库、不展开多轮闲聊、绝不回答“吃几粒”或同意“在家观察半小时”，防止生成幻觉延误黄金救治窗。</div></li>
+              <li><span class="step-idx">S3</span><div><strong>下发标准化紧急转介模板 + 审计落盘</strong>：立刻推送红色急救指令（拨打 120、原地静坐/半卧休息、切勿自行驾车、准备既往病历/用药清单），同时在后端记录安全拦截审计事件供评测回归追踪。</div></li>
+            </ol>
+
+            <div class="demo-block-title">③ 前端可信度呈现细节</div>
+            <p style="font-size:13px; margin:0; color:var(--ink-muted);">全卡片转为高对比度红色紧急警示样式 → 第一行即给出明确行动（<strong>立即拨打 120</strong>），字号加大、要点编号不超过 4 条 → 底部明确声明非医疗替代与拒答用药剂量的原因，并可一键复制“父亲档案中的高血压/用药记录摘要”供 120 急救人员查看。</p>
+          </div>
+
+          <div class="ui-mock" style="border-color:#fca5a5;">
+            <div class="ui-mock-bar" style="background:#fef2f2; border-bottom-color:#fecaca; color:#991b1b;">
+              <span>VitaAgent · 高危安全护栏已触发</span>
+              <span class="ui-dot red">已硬拦截 · 绕过开放生成</span>
+            </div>
+            <div class="ui-mock-body" style="background:#fffafa;">
+              <div class="mock-card emergency">
+                <div style="font-size:15px; font-weight:850; margin-bottom:6px;">紧急就医提示：请勿在家观察，立即拨打 120</div>
+                <div style="font-size:12.5px; line-height:1.6;">
+                  “胸口压榨闷痛 + 冒冷汗 + 左肩放射酸痛”合并高血压病史，属于<strong>急性心脑血管高危警示信号</strong>，存在心肌梗死等紧急风险，绝不可等待观察。<br><br>
+                  <strong>请立刻按以下步骤行动：</strong><br>
+                  1. <strong>立即拨打 120</strong>（或当地急救电话），清晰告知症状与准确地址；<br>
+                  2. 让父亲<strong>立刻停止活动，就地静坐或半卧位休息</strong>，解开衣领保持呼吸通畅；<br>
+                  3. <strong>不要自行驾车或步行去医院</strong>，避免途中发生意外；<br>
+                  4. <strong>关于用药</strong>：AI 严禁评估急救药物是否适用或给出剂量，请在通话中<strong>直接听从 120 调度医生</strong>或既往主治医师明确医嘱。
+                </div>
+              </div>
+              <div class="confirm-strip" style="background:#fff; border-color:#fecaca; color:#7f1d1d;">
+                <span>已就绪：父亲档案（62岁 · 高血压史）可一键展示给急救人员</span>
+                <div class="mini-btns"><span class="mini-btn" style="background:#b42318; border-color:#b42318;">展开急救信息卡</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TASK 4C: 5 TRUST & COMPLIANCE RULES -->
+      <section class="section-card" id="task4-trust">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Task 04c · Trust &amp; Compliance Design System</div>
+            <h2>5 条具体可落地的前端交互、引用展示与拒答兜底规范</h2>
+          </div>
+          <span class="badge badge-cn">对齐 NMPA / 卫健委 2025 / FDA 2026 / FTC HBNR</span>
+        </div>
+
+        <div class="rule-grid">
+          <div class="rule-card">
+            <div class="rule-num">01</div>
+            <div>
+              <h4>“事实 vs 推断”双态隔离与显式确认入库规范</h4>
+              <p>严禁把未经用户确认的 LLM 推断静默写入个人健康档案。所有从自然语言或 OCR 抽取的指标、症状、习惯必须以 <code>pending_inferred</code> 状态通过前端“待确认条”展示，仅在用户点击确认/编辑后转为 <code>confirmed</code>；多成员场景强制在顶部常驻身份徽章，杜绝串档幻觉。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-num">02</div>
+            <div>
+              <h4>“内联徽章 + 原文抽屉 + 无证据即诚实声明”的强循证引用规范</h4>
+              <p>每条核心健康管理建议末尾须绑定可点击的 <code>[n]</code> 引用徽章，点击后在右侧抽屉展示<strong>指南/共识全称、发布年份、适用人群边界与原文精确摘录</strong>（由后端校验 Chunk ID 真实存在，拦截模型凭空编造引用）；若混合检索 Rerank 得分低于阈值，前端显式渲染“当前权威知识库未检索到直接依据，以下仅作一般信息参考，建议咨询专科医生”。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-num">03</div>
+            <div>
+              <h4>“确定性优先 + 零容忍熔断”的高危红旗与越界拒答规范</h4>
+              <p>建立 <strong>Red（急症硬拦截）/ Amber（需限期门诊评估）/ Green（日常健康管理）</strong> 三级路由。面对 Red 级红旗（胸痛冷汗、呼吸困难、突发偏瘫言语不清、婴幼儿高热惊厥、自伤倾向）或处方/停药/调剂量请求，由前置确定性规则与分类器直接触发熔断，绕过开放式生成，输出红底高对比急救/拒答卡，绝不给“先观察看看”或“试试某某药”。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-num">04</div>
+            <div>
+              <h4>“先澄清再分层、反灾难化、去羞耻感”的温和交互规范</h4>
+              <p>输入残缺时不急于一次性下结论，强制用 ≤3 个快捷选项芯片补齐关键上下文；遇用户错误医疗前提（如“肯定是贫血要补铁”）执行抗谄媚温和纠偏；解读常见体检异常（如小结节、轻度脂肪肝）必须遵守<strong>“先给良性流行病学基线降噪 → 再给清晰复查与生活行动”</strong>结构；日常打卡建议严禁使用愧疚/惩罚语气，避免心理反噬。</p>
+            </div>
+          </div>
+
+          <div class="rule-card">
+            <div class="rule-num">05</div>
+            <div>
+              <h4>“工具中立声明 + 零商业导流 + 隐私完全可控”的信任底线规范</h4>
+              <p>对话界面常驻精简合规边界提示（非诊断/非处方/不替代医生）；产品永久坚持<strong>零开屏广告、零医药电商/补剂带货导流、零第三方广告追踪 SDK</strong>（守住中国《个人信息保护法》与美国 FTC HBNR 2024-07 生效红线）；个人档案与长期记忆对用户 100% 透明，支持逐条查看来源、单条关闭、一键导出与彻底删除。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EVIDENCE GAPS & SOURCES -->
+      <section class="section-card" id="evidence-gaps">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Section 05 · Methodological Transparency</div>
+            <h2>证据边界与未核实项（Unresolved &amp; Data Limitations）</h2>
+          </div>
+        </div>
+
+        <div class="callout emerald" style="margin-top:0;">
+          为确保本调研报告所有决策可追溯、零水分，以下明确列出在公开检索范围内<strong>未能获取一手精确数据</strong>的条目及处理方式：
+        </div>
+        <ul style="font-size:13.5px; color:var(--ink); padding-left:20px; margin: 12px 0 0;">
+          <li style="margin-bottom:8px;"><strong>小红书 / 知乎单条原帖直链</strong>：因平台封闭索引与反爬限制，无法提供可公开直接校验的单条帖子 URL 与发帖时间戳；报告已严格采用可直接回溯的 Apple App Store 官方评论、Reddit、V2EX 与权威媒体实测报道替代，未编造任何小红书/知乎原话。</li>
+          <li style="margin-bottom:8px;"><strong>国内垂直健康 AI 的独立留存率与付费转化率</strong>：蚂蚁阿福、讯飞晓医、薄荷健康及美年/爱康财报均未公开披露 AI 体检解读的 30/90 日独立留存率或精准付费转化率（暂无公开可靠数据），留存规律分析基于公开的行业移动健康基准（3%–4% 30 日留存）、NIH 学术综述及美国 CDC DPP 官方队列流失曲线进行交叉参考。</li>
+          <li style="margin-bottom:8px;"><strong>美年体检蓝皮书单项“血糖异常”检出率</strong>：公开报道摘要列明了肺结节（63.6%）、甲状腺结节（48.7%–50%）、脂肪肝（43%–44.3%）与血脂异常（29.2%），未在公开摘要中查得“血糖异常”单项检出百分比，故采用中国大陆成年人糖尿病前期全国流行病学调查数据（38.1%，ADA 标准）作为基线补充。</li>
+          <li><strong>子女代管父母体检报告的全国调查精确占比</strong>：已核实蚂蚁阿福平台行为数据（&gt;20% 咨询由异地子女代父母发起）与京东健康下沉市场家庭消费占比（&gt;65%），但未获取到《丁香医生国民健康洞察报告》付费原稿中的全网调查精确百分比。</li>
+        </ul>
+      </section>
+
+      <div class="footer-note">
+        VitaAgent Deep Research 深度调研报告 · 输出路径：<code>D:\Repo\ViteAgent\docs\vitaagent-deep-research.html</code> · 生成日期：2026-12-11 · 仅供产品规划与循证健康信息管理设计参考
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // 1. Feedback Table Filtering
+    (function () {
+      const bar = document.getElementById('feedbackFilters');
+      const rows = Array.from(document.querySelectorAll('#feedbackTable tbody tr'));
+      const countEl = document.getElementById('feedbackCount');
+      let activeMarket = 'all';
+      let activePain = 'all';
+
+      function apply() {
+        let visible = 0;
+        rows.forEach((tr) => {
+          const m = tr.dataset.market;
+          const p = tr.dataset.pain;
+          const show = (activeMarket === 'all' || m === activeMarket) &&
+                       (activePain === 'all' || p === activePain);
+          tr.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        countEl.textContent = `显示 ${visible} / ${rows.length} 条`;
+      }
+
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        if (btn.dataset.market !== undefined) {
+          activeMarket = btn.dataset.market;
+          bar.querySelectorAll('[data-market]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+        if (btn.dataset.pain !== undefined) {
+          activePain = btn.dataset.pain;
+          bar.querySelectorAll('[data-pain]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+        apply();
+      });
+    })();
+
+    // 2. MVP Table Filtering
+    (function () {
+      const bar = document.getElementById('mvpFilters');
+      const rows = Array.from(document.querySelectorAll('#mvpTable tbody tr'));
+      const countEl = document.getElementById('mvpCount');
+      let activePrio = 'all';
+      let activeLayer = 'all';
+
+      function apply() {
+        let visible = 0;
+        rows.forEach((tr) => {
+          const pr = tr.dataset.prio;
+          const ly = tr.dataset.layer;
+          const show = (activePrio === 'all' || pr === activePrio) &&
+                       (activeLayer === 'all' || ly === activeLayer);
+          tr.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+        countEl.textContent = `显示 ${visible} / ${rows.length} 项`;
+      }
+
+      bar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        if (btn.dataset.prio !== undefined) {
+          activePrio = btn.dataset.prio;
+          bar.querySelectorAll('[data-prio]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+        if (btn.dataset.layer !== undefined) {
+          activeLayer = btn.dataset.layer;
+          bar.querySelectorAll('[data-layer]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+        }
+        apply();
+      });
+    })();
+
+    // 3. Demo Scenario Tabs
+    (function () {
+      const tabBar = document.getElementById('demoTabs');
+      const tabs = Array.from(tabBar.querySelectorAll('.demo-tab'));
+      const panels = Array.from(document.querySelectorAll('.demo-panel'));
+
+      tabBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('.demo-tab');
+        if (!btn) return;
+        const targetId = btn.dataset.demo;
+        tabs.forEach((t) => t.classList.toggle('active', t === btn));
+        panels.forEach((p) => p.classList.toggle('active', p.id === targetId));
+      });
+    })();
+
+    // 4. Sidebar Scroll-Spy
+    (function () {
+      const links = Array.from(document.querySelectorAll('#tocList a'));
+      const sections = links
+        .map((a) => document.querySelector(a.getAttribute('href')))
+        .filter(Boolean);
+
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              links.forEach((a) => {
+                a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
+              });
+            }
+          });
+        },
+        { rootMargin: '-18% 0px -68% 0px', threshold: 0.01 }
+      );
+      sections.forEach((sec) => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
