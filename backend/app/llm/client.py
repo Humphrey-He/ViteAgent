@@ -16,5 +16,5 @@ def create_model_client() -> AsyncOpenAI | None:
         api_key=settings.model_api_key.get_secret_value(),
         base_url=settings.model_base_url,
         timeout=30.0,
-        max_retries=1,
+        max_retries=0,
     )
