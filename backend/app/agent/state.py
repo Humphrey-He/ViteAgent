@@ -22,6 +22,7 @@ class AgentState(TypedDict, total=False):
     run_id: str
     trace_id: str
     user_input: str
+    input_message_id: str | None
     normalized_input: str
     intent: Intent
     intent_confidence: float
@@ -43,6 +44,8 @@ class AgentState(TypedDict, total=False):
     claims: list[dict[str, Any]]
     prompt_version: str
     token_usage: dict[str, Any]
+    model_latency_ms: int
+    model_error_code: str
     rewritten_query: str
     pending_record_text: str
     record_display_measured_at: str

@@ -1,15 +1,18 @@
 import re
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from uuid import UUID
 
 from langgraph.graph import END, START, StateGraph
 from langgraph.runtime import Runtime
 from langgraph.types import interrupt
 from pydantic import ValidationError
+from sqlalchemy import select
 
 from app.agent.tools import TOOL_REGISTRY, AgentToolContext
 from app.knowledge.answer import compose_answer
 from app.knowledge.retrieval import hybrid_search
+from app.models import Message
 
 from .state import CURRENT_STATE_SCHEMA_VERSION, AgentState, Intent
 
@@ -40,6 +43,8 @@ MEASURED_AT_PATTERN = re.compile(
     r"(?<!\d)\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})(?!\d)",
     re.IGNORECASE,
 )
+MAX_CONTEXT_MESSAGES = 4
+MAX_CONTEXT_CHARACTERS = 4000
 
 
 def classify_intent(message: str) -> Intent:
@@ -109,12 +114,56 @@ async def rag_subgraph(state: AgentState, runtime: Runtime[AgentToolContext]) ->
     if emit_event is not None:
         await emit_event("evidence.ready", {"evidence": retrieval["evidence"]})
         await emit_event("status.changed", {"status": "GENERATING"})
-    answer = await compose_answer(state["normalized_input"], retrieval)
+    conversation_context = await load_recent_conversation_context(
+        runtime.context["session"],
+        runtime.context["user_id"],
+        state["conversation_id"],
+        state.get("input_message_id"),
+    )
+    answer = await compose_answer(
+        state["normalized_input"], retrieval,
+        conversation_context=conversation_context,
+        emit_event=emit_event,
+    )
     if emit_event is not None and answer.get("response"):
         answer_text = answer["response"]
         for offset in range(0, len(answer_text), 48):
             await emit_event("message.delta", {"delta": answer_text[offset : offset + 48]})
     return {"evidence": retrieval["evidence"], "rewritten_query": retrieval["rewritten_query"], **answer}
+
+
+async def load_recent_conversation_context(
+    session: Any,
+    user_id: Any,
+    conversation_id: str,
+    current_message_id: Any = None,
+) -> list[dict[str, str]]:
+    """Load bounded, same-user conversation messages without health record lookups."""
+    statement = (
+        select(Message)
+        .where(Message.conversation_id == UUID(conversation_id), Message.user_id == user_id)
+        .order_by(Message.created_at.desc(), Message.id.desc())
+        .limit(MAX_CONTEXT_MESSAGES + (1 if current_message_id else 0))
+    )
+    messages = list((await session.scalars(statement)).all())
+    selected: list[dict[str, str]] = []
+    used_characters = 0
+    for message in messages:
+        if current_message_id is not None and message.id == current_message_id:
+            continue
+        if message.role not in {"USER", "ASSISTANT"}:
+            continue
+        content = message.content.strip()
+        if not content:
+            continue
+        if len(selected) >= MAX_CONTEXT_MESSAGES:
+            break
+        if used_characters + len(content) > MAX_CONTEXT_CHARACTERS:
+            break
+        selected.append({"role": message.role.lower(), "content": content})
+        used_characters += len(content)
+    selected.reverse()
+    return selected
 
 
 def find_record_type(text: str) -> str | None:

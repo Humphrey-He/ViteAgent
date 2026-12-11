@@ -10,7 +10,7 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import StreamingResponse
 from langgraph.types import Command
-from openai import APIConnectionError, APIStatusError
+from openai import APIConnectionError, APIStatusError, APITimeoutError
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError, OperationalError
@@ -77,7 +77,8 @@ def build_run_metadata(state: dict[str, Any], run_status: str) -> dict[str, Any]
     settings = get_settings()
     metadata = {key: state.get(key) for key in (
         "evidence", "evidence_status", "retrieval_mode", "generation_mode", "warnings", "claims",
-        "prompt_version", "token_usage", "rewritten_query", "risk_tags", "safety_decision",
+        "prompt_version", "token_usage", "model_latency_ms", "model_error_code",
+        "rewritten_query", "risk_tags", "safety_decision",
     )}
     metadata.update({
         "state_schema_version": state.get("state_schema_version", CURRENT_STATE_SCHEMA_VERSION),
@@ -131,7 +132,29 @@ def prepare_run_output(state: dict[str, Any]) -> dict[str, Any]:
 def is_retryable_run_error(error: Exception) -> bool:
     if isinstance(error, (TimeoutError, ConnectionError, APIConnectionError, OperationalError)):
         return True
-    return isinstance(error, APIStatusError) and error.status_code >= 500
+    return isinstance(error, APIStatusError) and (error.status_code == 429 or error.status_code >= 500)
+
+
+def run_error_code(error: Exception) -> str:
+    if isinstance(error, (TimeoutError, APITimeoutError)):
+        return "MODEL_TIMEOUT"
+    if isinstance(error, APIStatusError):
+        if error.status_code == 429:
+            return "MODEL_RATE_LIMITED"
+        if error.status_code >= 500:
+            return "MODEL_UPSTREAM_ERROR"
+        return "MODEL_REQUEST_REJECTED"
+    if isinstance(error, APIConnectionError):
+        return "MODEL_CONNECTION_ERROR"
+    return "AGENT_EXECUTION_FAILED"
+
+
+def run_error_response(error_code: str) -> str:
+    if error_code == "MODEL_RATE_LIMITED":
+        return "模型服务当前请求繁忙，尚未完成回答。请稍后重试。"
+    if error_code in {"MODEL_TIMEOUT", "MODEL_CONNECTION_ERROR", "MODEL_UPSTREAM_ERROR"}:
+        return "模型服务暂时无法完成回答，请稍后重试。"
+    return "本次运行未能完成。请检查问题后重试。"
 
 
 def retry_backoff_seconds(attempt_count: int) -> float:
@@ -154,6 +177,7 @@ def public_run_output(state: dict[str, Any]) -> dict[str, Any]:
         "awaiting_user_confirmation",
         "error_code",
         "evidence_status", "retrieval_mode", "generation_mode", "warnings", "claims",
+        "prompt_version", "token_usage", "model_latency_ms", "model_error_code",
     )
     return {key: state[key] for key in keys if key in state}
 
@@ -278,6 +302,7 @@ async def execute_run_in_background(*, job: dict[str, UUID], graph: Any, session
                         "user_id": str(user_id), "conversation_id": str(job["conversation_id"]),
                         "thread_id": str(job["thread_id"]), "run_id": str(run_id), "trace_id": str(job["trace_id"]),
                         "user_input": message.content, "run_status": "PROCESSING", "citations": [],
+                        "input_message_id": str(message.id),
                     },
                     config={"configurable": {"thread_id": str(job["thread_id"])}},
                     context={
@@ -322,13 +347,14 @@ async def execute_run_in_background(*, job: dict[str, UUID], graph: Any, session
                     )))
                     session.add(RunEvent(run_id=run_id, sequence=sequence + 1, name="run.retrying",
                                          data={"attempt": run.attempt_count, "retry_delay_seconds": delay,
-                                               "error_code": "AGENT_EXECUTION_FAILED"}))
+                                               "error_code": run_error_code(error)}))
                     session.add(RunEvent(run_id=run_id, sequence=sequence + 2, name="status.changed",
                                          data={"status": "QUEUED"}))
                     await session.commit()
                     return
                 run.status = "FAILED"
-                run.error_code = "AGENT_EXECUTION_FAILED"
+                run.error_code = run_error_code(error)
+                run.response = run_error_response(run.error_code)
                 run.error_message = "The Agent run failed before it could produce a response."
                 run.finished_at = datetime.now(UTC)
                 run.lease_expires_at = None
@@ -543,6 +569,7 @@ async def create_run(
                 "run_id": str(run_id),
                 "trace_id": str(trace_id),
                 "user_input": payload.message,
+                "input_message_id": None,
                 "run_status": "PROCESSING",
                 "citations": [],
             },
@@ -557,14 +584,25 @@ async def create_run(
                 "emit_event": collect_event,
             },
         )
-    except Exception:
+    except Exception as error:
         await session.rollback()
         failed_run = await session.get(AgentRun, run_id)
         if failed_run is not None:
             failed_run.status = "FAILED"
-            failed_run.error_code = "AGENT_EXECUTION_FAILED"
+            failed_run.error_code = run_error_code(error)
+            failed_run.response = run_error_response(failed_run.error_code)
             failed_run.error_message = "The Agent run failed before it could produce a response."
             failed_run.finished_at = datetime.now(UTC)
+            await persist_emitted_events(session, run_id, emitted_events)
+            sequence = int(await session.scalar(select(func.coalesce(
+                func.max(RunEvent.sequence), 0,
+            )).where(RunEvent.run_id == run_id)))
+            session.add_all([
+                RunEvent(run_id=run_id, sequence=sequence + 1, name="run.failed", data={
+                    "status": "FAILED", "error_code": failed_run.error_code,
+                }),
+                RunEvent(run_id=run_id, sequence=sequence + 2, name="status.changed", data={"status": "FAILED"}),
+            ])
             await session.commit()
             return serialize_run(failed_run)
         raise

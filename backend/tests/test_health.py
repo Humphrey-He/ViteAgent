@@ -1,12 +1,15 @@
 import asyncio
+import json
+import os
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 import pytest
 import pytest_asyncio
-from httpx import ASGITransport, AsyncClient
+from httpx import ASGITransport, AsyncClient, Request, Response
 from langgraph.checkpoint.memory import InMemorySaver
 from sqlalchemy import event, select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
@@ -15,10 +18,17 @@ import app.api.routes as api_routes
 from app.agent.graph import (
     classify_intent,
     create_agent_graph,
+    load_recent_conversation_context,
     parse_record_candidate,
     parse_trend_range,
 )
-from app.api.routes import claim_next_run, execute_run_in_background, run_durable_worker
+from app.api.routes import (
+    claim_next_run,
+    execute_run_in_background,
+    is_retryable_run_error,
+    run_durable_worker,
+    run_error_code,
+)
 from app.core.auth import get_current_user
 from app.core.database import get_session
 from app.main import app
@@ -28,6 +38,7 @@ from app.models import (
     HealthRecord,
     KnowledgeChunk,
     KnowledgeDocument,
+    Message,
     RunEvent,
     ToolInvocation,
     User,
@@ -428,6 +439,223 @@ async def test_knowledge_answer_uses_validated_evidence_and_persists_replay_even
     replay = await client.get(f"/api/v1/agent/runs/{payload['run_id']}/events", headers={"Last-Event-ID": "2"})
     assert "id: 3" in replay.text
     assert "evidence.ready" in replay.text
+
+
+@pytest.mark.asyncio
+async def test_real_answer_contract_runs_through_agent_and_persists_safe_trace(
+    client: AsyncClient,
+    test_session_factory,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import app.knowledge.answer as answer_module
+
+    monkeypatch.setenv("MODEL_PROVIDER", "openai-compatible")
+    monkeypatch.setenv("MODEL_BASE_URL", "https://provider.example/v1")
+    monkeypatch.setenv("MODEL_API_KEY", "test-only-key")
+    monkeypatch.setenv("MODEL_NAME", "test-model")
+    answer_module.get_settings.cache_clear()
+
+    class FakeModelClient:
+        def __init__(self) -> None:
+            self.chat = SimpleNamespace(completions=SimpleNamespace(create=self.create))
+
+        async def create(self, **kwargs):
+            request_data = json.loads(kwargs["messages"][1]["content"])
+            evidence = request_data["evidence"][0]
+            claim = "血压测量应在安静状态下进行。"
+            return SimpleNamespace(
+                choices=[SimpleNamespace(message=SimpleNamespace(content=json.dumps({
+                    "answer": claim,
+                    "claims": [{"text": claim, "evidence": [{
+                        "evidence_id": evidence["evidence_id"],
+                        "supporting_quote": evidence["content"],
+                    }]}],
+                    "uncertainties": [],
+                    "follow_up_questions": [],
+                    "evidence_status": "SUPPORTED",
+                }, ensure_ascii=False)))],
+                usage=SimpleNamespace(
+                    prompt_tokens=20,
+                    completion_tokens=10,
+                    model_dump=lambda: {"prompt_tokens": 20, "completion_tokens": 10},
+                ),
+            )
+
+        async def close(self) -> None:
+            return None
+
+    monkeypatch.setattr(answer_module, "create_model_client", FakeModelClient)
+
+    async with test_session_factory() as session:
+        document = KnowledgeDocument(
+            title="血压测量", source_uri="https://example.test/bp", publisher="Test Publisher",
+            version="v1", content_hash="1" * 64, status="PUBLISHED",
+        )
+        session.add(document)
+        await session.flush()
+        parent = KnowledgeChunk(document_id=document.id, chunk_index=0, section_path="测量",
+                                content="血压测量应在安静状态下进行。")
+        session.add(parent)
+        await session.flush()
+        session.add(KnowledgeChunk(document_id=document.id, parent_chunk_id=parent.id, chunk_index=1,
+                                   section_path="测量", content="血压测量应在安静状态下进行。"))
+        await session.commit()
+
+    conversation = await client.post("/api/v1/conversations", json={})
+    response = await client.post("/api/v1/agent/runs", json={
+        "conversation_id": conversation.json()["id"],
+        "message": "血压测量需要注意什么？",
+        "stream": False,
+    })
+
+    assert response.status_code == 201
+    assert response.json()["generation_mode"] == "model_generated"
+    assert response.json()["claims"][0]["support_level"] == "QUOTE_VERIFIED"
+    assert response.json()["evidence_status"] == "PARTIAL"
+    assert response.json()["model_latency_ms"] >= 0
+    assert response.json()["token_usage"]["prompt_tokens"] == 20
+    trace = await client.get(f"/api/v1/agent/runs/{response.json()['run_id']}")
+    events = trace.json()["events"]
+    names = [event["name"] for event in events]
+    assert "llm.call.started" in names
+    assert "llm.call.completed" in names
+    assert "answer.validation.completed" in names
+    assert "answer.safety.completed" in names
+    assert "test-only-key" not in trace.text
+    assert "conversation_context" not in trace.text
+
+
+@pytest.mark.asyncio
+async def test_recent_context_obeys_message_and_character_limits(
+    client: AsyncClient,
+    test_session_factory,
+) -> None:
+    created = await client.post("/api/v1/conversations", json={})
+    conversation_id = UUID(created.json()["id"])
+    current_message_id = uuid4()
+    timestamp = datetime.now(UTC)
+    async with test_session_factory() as session:
+        for index in range(4):
+            session.add(Message(
+                id=uuid4(),
+                conversation_id=conversation_id,
+                user_id=TEST_USER_ID,
+                role="USER" if index % 2 == 0 else "ASSISTANT",
+                content=f"history-{index}-" + ("x" * 1088),
+                created_at=timestamp + timedelta(seconds=index),
+            ))
+        session.add(Message(
+            id=current_message_id,
+            conversation_id=conversation_id,
+            user_id=TEST_USER_ID,
+            role="USER",
+            content="this turn is passed separately and must not be copied into history",
+            created_at=timestamp + timedelta(seconds=5),
+        ))
+        await session.commit()
+        loaded = await load_recent_conversation_context(
+            session, TEST_USER_ID, str(conversation_id), current_message_id,
+        )
+
+    assert len(loaded) == 3
+    assert sum(len(message["content"]) for message in loaded) <= 4000
+    assert [message["content"].split("-", maxsplit=2)[1] for message in loaded] == ["1", "2", "3"]
+    assert all("this turn is passed separately" not in message["content"] for message in loaded)
+
+
+def test_rate_limit_errors_use_bounded_worker_retry_classification() -> None:
+    from openai import RateLimitError
+
+    request = Request("POST", "https://provider.example/v1/chat/completions")
+    error = RateLimitError("rate limited", response=Response(429, request=request), body={})
+
+    assert is_retryable_run_error(error)
+    assert run_error_code(error) == "MODEL_RATE_LIMITED"
+
+
+@pytest.mark.asyncio
+async def test_opt_in_real_model_knowledge_run(
+    client: AsyncClient,
+    test_session_factory,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    if os.getenv("VITAAGENT_RUN_REAL_LLM_TESTS") != "1":
+        pytest.skip("set VITAAGENT_RUN_REAL_LLM_TESTS=1 to run one configured real-model request")
+
+    from app.core.config import get_settings
+
+    for name in ("MODEL_PROVIDER", "MODEL_BASE_URL", "MODEL_API_KEY", "MODEL_NAME"):
+        monkeypatch.delenv(name, raising=False)
+    get_settings.cache_clear()
+    settings = get_settings()
+    if settings.model_provider != "openai-compatible" or not all((
+        settings.model_base_url, settings.model_api_key, settings.model_name,
+    )):
+        pytest.skip("local OpenAI-compatible model settings are not available")
+
+    async with test_session_factory() as session:
+        document = KnowledgeDocument(
+            title="血压测量基础", source_uri="https://example.test/bp-real-pilot",
+            publisher="VitaAgent synthetic integration fixture", version="test-v1",
+            content_hash="2" * 64, status="PUBLISHED",
+        )
+        session.add(document)
+        await session.flush()
+        parent = KnowledgeChunk(
+            document_id=document.id, chunk_index=0, section_path="测量准备",
+            content="血压测量前应安静休息，并在安静状态下进行测量。",
+        )
+        session.add(parent)
+        await session.flush()
+        session.add(KnowledgeChunk(
+            document_id=document.id, parent_chunk_id=parent.id, chunk_index=1,
+            section_path="测量准备", content="血压测量前应安静休息，并在安静状态下进行测量。",
+        ))
+        await session.commit()
+
+    conversation = await client.post("/api/v1/conversations", json={})
+    response = await client.post("/api/v1/agent/runs", json={
+        "conversation_id": conversation.json()["id"],
+        "message": "测量血压前需要注意什么？",
+        "stream": False,
+    })
+    assert response.status_code == 201
+    payload = response.json()
+    assert payload["run_status"] == "COMPLETED"
+    trace = await client.get(f"/api/v1/agent/runs/{payload['run_id']}")
+    trace_payload = trace.json()
+    assert payload["generation_mode"] == "model_generated", {
+        "warnings": payload.get("warnings"),
+        "model_error_code": payload.get("model_error_code"),
+        "validation_event": next((
+            event["data"] for event in trace_payload["events"]
+            if event["name"] == "answer.validation.completed"
+        ), None),
+    }
+    assert payload["claims"]
+    assert payload["citations"]
+    assert trace_payload["model_name"] == settings.model_name
+    assert trace_payload["model_latency_ms"] > 0
+    assert trace_payload["token_usage"]
+    event_names = [event["name"] for event in trace_payload["events"]]
+    assert "llm.call.completed" in event_names
+    assert "answer.validation.completed" in event_names
+    assert "answer.safety.completed" in event_names
+    assert settings.model_api_key.get_secret_value() not in trace.text
+    print(json.dumps({
+        "provider": settings.model_provider,
+        "model_name": settings.model_name,
+        "run_id": payload["run_id"],
+        "trace_id": payload["trace_id"],
+        "prompt_version": payload["prompt_version"],
+        "response": payload["response"],
+        "evidence": trace_payload["evidence"],
+        "claims": payload["claims"],
+        "citation_count": len(payload["citations"]),
+        "latency_ms": payload["model_latency_ms"],
+        "token_usage": payload["token_usage"],
+        "checks": "Agent Run completed with model generation, quote validation, output safety and persisted Trace",
+    }, ensure_ascii=False))
 
 
 @pytest.mark.asyncio
