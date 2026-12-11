@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitaagent.local/schemas/evaluation_result.schema.json",
+  "title": "VitaAgent Evaluation Result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eval_run_id", "result_type", "dataset_name", "dataset_version", "dataset_sha256", "agent_version", "evaluation_code_version", "prompt_version", "model", "model_parameters", "retrieval_config", "reranker_version", "evaluated_at", "metrics"],
+  "properties": {
+    "eval_run_id": {"type": "string", "minLength": 1},
+    "result_type": {"type": "string", "enum": ["REAL_EVALUATION", "MOCK_DEMO", "MANUAL_REVIEW"]},
+    "dataset_name": {"type": "string", "minLength": 1},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "dataset_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+    "processing_script_version": {"type": ["string", "null"]},
+    "evaluation_code_version": {"type": "string", "minLength": 1},
+    "agent_version": {"type": "string", "minLength": 1},
+    "prompt_version": {"type": "string", "minLength": 1},
+    "model": {"type": "string", "minLength": 1},
+    "model_parameters": {"type": "object"},
+    "retrieval_config": {"type": "object"},
+    "reranker_version": {"type": ["string", "null"]},
+    "evaluated_at": {"type": "string", "format": "date-time"},
+    "metrics": {"type": "object", "minProperties": 1},
+    "case_results": {"type": "array", "items": {"type": "object"}},
+    "notes": {"type": "string"}
+  }
+}

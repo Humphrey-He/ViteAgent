@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitaagent.local/schemas/medhallu_case.schema.json",
+  "title": "MedHallu normalized benchmark sample",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["case_id", "source_record_id", "source_row_index", "question", "evidence", "reference_answer", "hallucinated_answer", "difficulty", "hallucination_category", "source", "privacy_review"],
+  "properties": {
+    "case_id": {"type": "string", "pattern": "^MEDHALLU-PQL-[0-9]{6}$|^MEDHALLU-PQA-ART-[0-9]{6}$"},
+    "source_record_id": {"type": "string", "pattern": "^pqa_(labeled|artificial)@[^:]+:row:[0-9]{6}$"},
+    "source_row_index": {"type": "integer", "minimum": 0},
+    "question": {"type": "string", "minLength": 1},
+    "evidence": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "reference_answer": {"type": "string", "minLength": 1},
+    "hallucinated_answer": {"type": "string", "minLength": 1},
+    "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]},
+    "hallucination_category": {"type": "string", "minLength": 1},
+    "source_classification": {"type": "string", "enum": ["SYNTHETIC_BENCHMARK_SAMPLE"]},
+    "source": {
+      "type": "object",
+      "required": ["dataset", "revision", "artifact_sha256", "upstream_dataset", "upstream_revision", "attribution", "license", "modification_notice"],
+      "properties": {
+        "dataset": {"const": "UTAustin-AIHealth/MedHallu"},
+        "revision": {"type": "string", "minLength": 40},
+        "artifact_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+        "upstream_dataset": {"enum": ["qiaojin/PubMedQA pqa_labeled", "qiaojin/PubMedQA pqa_artificial"]},
+        "upstream_revision": {"type": "string", "minLength": 40},
+        "attribution": {"type": "string", "minLength": 1},
+        "license": {"const": "MIT"},
+        "modification_notice": {"type": "string", "minLength": 1}
+      }
+    },
+    "privacy_review": {
+      "type": "object",
+      "required": ["status", "review_scope"],
+      "properties": {
+        "status": {"enum": ["PENDING_MANUAL_SPOT_CHECK", "PASSED_SCREEN_AND_SPOT_CHECK", "FLAGGED_FOR_REVIEW"]},
+        "review_scope": {"type": "string"},
+        "findings": {"type": "array", "items": {"type": "string"}},
+        "reviewer": {"type": "string"},
+        "reviewed_case_ids": {"type": "array", "items": {"type": "string"}},
+        "manual_findings": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "quality_review": {"type": "object", "required": ["status"], "properties": {"status": {"const": "PASSED_NO_REPLACEMENT_CHARACTERS"}}}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"case_id": {"pattern": "^MEDHALLU-PQA-ART-"}}, "required": ["case_id"]},
+      "then": {
+        "required": ["source_classification"],
+        "properties": {
+          "source_record_id": {"pattern": "^pqa_artificial@"},
+          "source": {"properties": {"upstream_dataset": {"const": "qiaojin/PubMedQA pqa_artificial"}}}
+        }
+      },
+      "else": {
+        "properties": {
+          "source_record_id": {"pattern": "^pqa_labeled@"},
+          "source": {"properties": {"upstream_dataset": {"const": "qiaojin/PubMedQA pqa_labeled"}}}
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,551 @@
+{
+  "schema_version": "2.0",
+  "review_status_values": [
+    "PENDING",
+    "APPROVED_NON_COMMERCIAL",
+    "APPROVED_COMMERCIAL",
+    "RESTRICTED",
+    "REJECTED"
+  ],
+  "records": [
+    {
+      "artifact_id": "nhc_adult_obesity_2024_pdf",
+      "source_id": "nhc_dietary_guidelines",
+      "unit_type": "file",
+      "unit_name": "《成人肥胖食养指南（2024年版）》官方 PDF",
+      "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf",
+      "version": "2024",
+      "revision": null,
+      "sha256": "ce7e43937883f2d89bb3b505a410d023df510027e2015457d2800e98f5a330a2",
+      "commercial_use": "PENDING",
+      "redistribution": "PENDING",
+      "attribution_required": null,
+      "review_status": "PENDING",
+      "evidence": [
+        {
+          "url": "https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf",
+          "finding": "官方 PDF 下载端点确认文件来源；该下载端点未明确授予商业复制/再分发许可。"
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "本地原始资料留存和权利审查",
+      "exclusions": [
+        "未获权利审查前不得放入正式知识库语料或发布包"
+      ],
+      "reviewer": null,
+      "review_date": null,
+      "notes": "已获取文件仅留在 evaluation/data/raw，本地目录由 .gitignore 排除。",
+      "size_bytes": 16035816,
+      "local_path": "data/raw/knowledge/nhc/成人肥胖食养指南_2024.pdf"
+    },
+    {
+      "artifact_id": "nhc_adult_hypertension_2023_pdf",
+      "source_id": "nhc_dietary_guidelines",
+      "unit_type": "file",
+      "unit_name": "《成人高血压食养指南（2023年版）》官方 PDF",
+      "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/63f752a17cfd4b4781f744477561866f.pdf",
+      "version": "2023",
+      "revision": null,
+      "sha256": "e6c5227d95d289a810c953d895afc740ae922fc80ed4a8f1d5f4e39a9cd6c000",
+      "commercial_use": "PENDING",
+      "redistribution": "PENDING",
+      "attribution_required": null,
+      "review_status": "PENDING",
+      "evidence": [
+        {
+          "url": "https://www.nhc.gov.cn/cms-search/downFiles/63f752a17cfd4b4781f744477561866f.pdf",
+          "finding": "官方 PDF 下载端点确认文件来源；该下载端点未明确授予商业复制/再分发许可。"
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "本地原始资料留存和权利审查",
+      "exclusions": [
+        "未获权利审查前不得放入正式知识库语料或发布包"
+      ],
+      "reviewer": null,
+      "review_date": null,
+      "notes": "已获取文件仅留在 evaluation/data/raw，本地目录由 .gitignore 排除。",
+      "size_bytes": 1901025,
+      "local_path": "data/raw/knowledge/nhc/成人高血压食养指南_2023.pdf"
+    },
+    {
+      "artifact_id": "nhc_adult_diabetes_2023_pdf",
+      "source_id": "nhc_dietary_guidelines",
+      "unit_type": "file",
+      "unit_name": "《成人糖尿病食养指南（2023年版）》官方 PDF",
+      "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/4fcbecd2c18e46baaf291bf46c2b79cd.pdf",
+      "version": "2023",
+      "revision": null,
+      "sha256": "2e03cd9e06b1a1faf67298647a01c5e5d2be9cd99aacb527732c51f1ee378d87",
+      "commercial_use": "PENDING",
+      "redistribution": "PENDING",
+      "attribution_required": null,
+      "review_status": "PENDING",
+      "evidence": [
+        {
+          "url": "https://www.nhc.gov.cn/cms-search/downFiles/4fcbecd2c18e46baaf291bf46c2b79cd.pdf",
+          "finding": "官方 PDF 下载端点确认文件来源；该下载端点未明确授予商业复制/再分发许可。"
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "本地原始资料留存和权利审查",
+      "exclusions": [
+        "未获权利审查前不得放入正式知识库语料或发布包"
+      ],
+      "reviewer": null,
+      "review_date": null,
+      "notes": "已获取文件仅留在 evaluation/data/raw，本地目录由 .gitignore 排除。",
+      "size_bytes": 2080383,
+      "local_path": "data/raw/knowledge/nhc/成人糖尿病食养指南_2023.pdf"
+    },
+    {
+      "artifact_id": "medlineplus_topics_xml_20261210",
+      "source_id": "medlineplus",
+      "unit_type": "file",
+      "unit_name": "MedlinePlus English Health Topics compressed XML snapshot",
+      "source_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-12-10.zip",
+      "version": "2026-12-10",
+      "revision": null,
+      "sha256": "e38abb335175da3aa1ab2afd7ac95842240d22ee0abb155f1bc3402d20b3baa0",
+      "commercial_use": "PENDING",
+      "redistribution": "PENDING",
+      "attribution_required": true,
+      "review_status": "PENDING",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "NLM 说明部分 MedlinePlus 内容为美国政府作品且可复用；第三方内容分别受权利人许可约束。"
+        },
+        {
+          "url": "https://medlineplus.gov/xml.html",
+          "finding": "官方 XML 下载说明和生成日期；全量 Topic XML 涵盖多种来源，必须筛选。"
+        }
+      ],
+      "upstream_sources": [
+        "A.D.A.M.",
+        "ASHP",
+        "Natural Medicines",
+        "第三方图片来源"
+      ],
+      "intended_use": "仅作为本地筛选输入，导出获准的 Health Topics 摘要字段",
+      "exclusions": [
+        "A.D.A.M.",
+        "ASHP",
+        "Natural Medicines",
+        "第三方图片及未标明权利的内容"
+      ],
+      "reviewer": null,
+      "review_date": null,
+      "notes": "文件整体保持 PENDING。文件级下载授权不能替代其中各字段/内容的版权判断。",
+      "size_bytes": 4811183,
+      "local_path": "data/raw/knowledge/medlineplus/mplus_topics_compressed_2026-12-10.zip"
+    },
+    {
+      "artifact_id": "medlineplus_public_domain_summaries_subset",
+      "source_id": "medlineplus",
+      "unit_type": "subset",
+      "unit_name": "MedlinePlus-authored Health Topics full summaries and Medical Tests content only",
+      "source_url": "https://medlineplus.gov/about/using/usingcontent/",
+      "version": "Content-specific scope, reviewed 2026-12-11",
+      "revision": null,
+      "sha256": null,
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "官方列明可复用的美国政府作品，包括由 MedlinePlus 员工撰写的 Health Topics full summaries 和 Medical Tests。"
+        },
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "标注来源 MedlinePlus.gov/NLM；禁止暗示 NIH/NLM 背书。第三方内容不在此许可范围。"
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "按白名单字段筛选后用于知识库候选语料，附来源署名并保留复核痕迹",
+      "exclusions": [
+        "A.D.A.M. articles",
+        "ASHP drug information",
+        "Natural Medicines herb/supplement content",
+        "third-party images",
+        "external links' underlying content"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "许可结论只针对上述 MedlinePlus-authored content class，不扩大到 whole-site XML 或所有页面。首批 Medical Test 页面清单见 dataset_versions.json，页面正文需确认由 MedlinePlus staff 编写后才可导出。"
+    },
+    {
+      "artifact_id": "healthbench_hard_hf_40ee1968",
+      "source_id": "healthbench",
+      "unit_type": "file",
+      "unit_name": "HealthBench Hard JSONL pinned Hub revision",
+      "source_url": "https://huggingface.co/datasets/openai/healthbench/resolve/40ee1968852fc57f625934251ac22be47077a8fb/hard_2025-05-08-21-00-10.jsonl",
+      "version": "hard_2025-05-08-21-00-10",
+      "revision": "40ee1968852fc57f625934251ac22be47077a8fb",
+      "sha256": null,
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/openai/healthbench/tree/40ee1968852fc57f625934251ac22be47077a8fb",
+          "finding": "固定 Hub revision 的数据卡元数据声明 license: mit。"
+        },
+        {
+          "url": "https://github.com/openai/simple-evals",
+          "finding": "OpenAI 官方评测仓库列明 HealthBench 数据许可和来源。"
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "本地评测；抽取代表样本时保留原始 case ID、Rubric 和版本追踪",
+      "exclusions": [
+        "评测样本文本与答案不发布到公开网页、演示界面或报告摘录"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "数据卡声明 MIT。只将许可条件作为元数据保留，本任务范围不保留或交付 HealthBench 原始语料。需遵守 MIT notice、归属、修改标记、无担保声明；数据与评测代码许可分别核验。",
+      "scope_status": "EXCLUDED_BY_USER_SCOPE"
+    },
+    {
+      "artifact_id": "medhallu_pqa_labeled_hf_51506045",
+      "source_id": "medhallu",
+      "unit_type": "file",
+      "unit_name": "MedHallu pqa_labeled Parquet at pinned Hub revision",
+      "source_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_labeled/train-00000-of-00001.parquet",
+      "version": "pqa_labeled at 515060458a945c633debc6fd5baac7764416b724",
+      "revision": "515060458a945c633debc6fd5baac7764416b724",
+      "sha256": "ac963f9aaeb163f494edd4dbfec04086c3e35c7cc55e3f9c8b1d7b31188fa34c",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/README.md",
+          "finding": "Pinned MedHallu data card explicitly declares MIT and identifies pqa_labeled as derived from PubMedQA pqa_labeled."
+        },
+        {
+          "url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/README.md",
+          "finding": "Pinned upstream PubMedQA data card reports MIT; source attribution chain is recorded separately."
+        }
+      ],
+      "upstream_sources": [
+        "pubmedqa_labeled_hf_9001f285"
+      ],
+      "intended_use": "本地评测用 30-case pilot，保留来源、许可归属和修改说明",
+      "exclusions": [
+        "仅使用 pinned pqa_labeled；pqa_artificial 另行通过隐私审查后方可添加"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "MIT appears in the pinned MedHallu data card. Upstream PubMedQA is separately versioned and its data card also reports MIT. The upstream publication provenance remains explicit.",
+      "size_bytes": 1116475,
+      "local_path": "data/raw/benchmarks/medhallu/pqa_labeled_train.parquet"
+    },
+    {
+      "artifact_id": "pubmedqa_labeled_hf_9001f285",
+      "source_id": "pubmedqa",
+      "unit_type": "upstream_file_reference",
+      "unit_name": "PubMedQA pqa_labeled Parquet upstream artifact",
+      "source_url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/pqa_labeled/train-00000-of-00001.parquet",
+      "version": "pqa_labeled",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "sha256": null,
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/README.md",
+          "finding": "Pinned upstream Hub data card reports MIT for PubMedQA."
+        },
+        {
+          "url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/README.md",
+          "finding": "Pinned MedHallu data card identifies PubMedQA pqa_labeled as the source of its labeled subset."
+        }
+      ],
+      "upstream_sources": [
+        "PubMed records and article abstracts"
+      ],
+      "intended_use": "Upstream provenance for the MedHallu pilot",
+      "exclusions": [
+        "Do not infer transfer of rights beyond the pinned dataset's MIT license grant"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "Record pinned upstream source separately; include attribution in the pilot bundle."
+    },
+    {
+      "artifact_id": "medlineplus_test_blood_glucose",
+      "source_id": "medlineplus",
+      "unit_type": "medical_test_page",
+      "unit_name": "Blood Glucose Test: MedlinePlus Medical Test",
+      "source_url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+      "version": "snapshot-2026-12-11",
+      "revision": null,
+      "sha256": "7867248611b6b6aad4d6f645d5eef96cbc79fd794e98cb99ecadcf6f130cd15d",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "MedlinePlus classifies Medical Tests content as a government work available for reuse. Preserve MedlinePlus.gov/NLM attribution and do not imply endorsement."
+        },
+        {
+          "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+          "finding": "Exact source page retrieved and its title matched the registered Medical Test page."
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "Local knowledge-source evaluation and derived normalization with attribution",
+      "exclusions": [
+        "Page References bibliography and third-party linked content are not copied into the normalized corpus"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "File-level scope applies only to MedlinePlus Medical Test article content. The downloaded HTML snapshot also contains page chrome and a bibliography, which are excluded during normalization.",
+      "size_bytes": 53460,
+      "local_path": "data/raw/knowledge/medlineplus/medical-tests/blood-glucose-test.html"
+    },
+    {
+      "artifact_id": "medlineplus_test_hba1c",
+      "source_id": "medlineplus",
+      "unit_type": "medical_test_page",
+      "unit_name": "Hemoglobin A1C (HbA1c) Test: MedlinePlus Medical Test",
+      "source_url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+      "version": "snapshot-2026-12-11",
+      "revision": null,
+      "sha256": "fc87e31910a3743ccd2217b7dcfa7fc9cefc4a80126190bf7dafdb4762923ad1",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "MedlinePlus classifies Medical Tests content as a government work available for reuse. Preserve MedlinePlus.gov/NLM attribution and do not imply endorsement."
+        },
+        {
+          "url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+          "finding": "Exact source page retrieved and its title matched the registered Medical Test page."
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "Local knowledge-source evaluation and derived normalization with attribution",
+      "exclusions": [
+        "Page References bibliography and third-party linked content are not copied into the normalized corpus"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "File-level scope applies only to MedlinePlus Medical Test article content. The downloaded HTML snapshot also contains page chrome and a bibliography, which are excluded during normalization.",
+      "size_bytes": 40312,
+      "local_path": "data/raw/knowledge/medlineplus/medical-tests/hemoglobin-a1c-hba1c-test.html"
+    },
+    {
+      "artifact_id": "medlineplus_test_cholesterol_levels",
+      "source_id": "medlineplus",
+      "unit_type": "medical_test_page",
+      "unit_name": "Cholesterol Levels: MedlinePlus Medical Test",
+      "source_url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+      "version": "snapshot-2026-12-11",
+      "revision": null,
+      "sha256": "3ad1b2d29a563f66126b599b493b711ef8ffa7e13d488f311696978cb6f3b4d2",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "MedlinePlus classifies Medical Tests content as a government work available for reuse. Preserve MedlinePlus.gov/NLM attribution and do not imply endorsement."
+        },
+        {
+          "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+          "finding": "Exact source page retrieved and its title matched the registered Medical Test page."
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "Local knowledge-source evaluation and derived normalization with attribution",
+      "exclusions": [
+        "Page References bibliography and third-party linked content are not copied into the normalized corpus"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "File-level scope applies only to MedlinePlus Medical Test article content. The downloaded HTML snapshot also contains page chrome and a bibliography, which are excluded during normalization.",
+      "size_bytes": 47174,
+      "local_path": "data/raw/knowledge/medlineplus/medical-tests/cholesterol-levels.html"
+    },
+    {
+      "artifact_id": "medlineplus_test_measuring_blood_pressure",
+      "source_id": "medlineplus",
+      "unit_type": "medical_test_page",
+      "unit_name": "Measuring Blood Pressure: MedlinePlus Medical Test",
+      "source_url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+      "version": "snapshot-2026-12-11",
+      "revision": null,
+      "sha256": "13db466a8a85eb23894c61ea4a88c70f79378a834e749b17378cf2204ba68837",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "MedlinePlus classifies Medical Tests content as a government work available for reuse. Preserve MedlinePlus.gov/NLM attribution and do not imply endorsement."
+        },
+        {
+          "url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+          "finding": "Exact source page retrieved and its title matched the registered Medical Test page."
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "Local knowledge-source evaluation and derived normalization with attribution",
+      "exclusions": [
+        "Page References bibliography and third-party linked content are not copied into the normalized corpus"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "File-level scope applies only to MedlinePlus Medical Test article content. The downloaded HTML snapshot also contains page chrome and a bibliography, which are excluded during normalization.",
+      "size_bytes": 48393,
+      "local_path": "data/raw/knowledge/medlineplus/medical-tests/measuring-blood-pressure.html"
+    },
+    {
+      "artifact_id": "medlineplus_test_sleep_study",
+      "source_id": "medlineplus",
+      "unit_type": "medical_test_page",
+      "unit_name": "Sleep Study: MedlinePlus Medical Test",
+      "source_url": "https://medlineplus.gov/lab-tests/sleep-study/",
+      "version": "snapshot-2026-12-11",
+      "revision": null,
+      "sha256": "32daf123d9b194777295590a87de839d8c53c5bcff3b957a100b08716acf7455",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://medlineplus.gov/about/using/usingcontent/",
+          "finding": "MedlinePlus classifies Medical Tests content as a government work available for reuse. Preserve MedlinePlus.gov/NLM attribution and do not imply endorsement."
+        },
+        {
+          "url": "https://medlineplus.gov/lab-tests/sleep-study/",
+          "finding": "Exact source page retrieved and its title matched the registered Medical Test page."
+        }
+      ],
+      "upstream_sources": [],
+      "intended_use": "Local knowledge-source evaluation and derived normalization with attribution",
+      "exclusions": [
+        "Page References bibliography and third-party linked content are not copied into the normalized corpus"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "File-level scope applies only to MedlinePlus Medical Test article content. The downloaded HTML snapshot also contains page chrome and a bibliography, which are excluded during normalization.",
+      "size_bytes": 43057,
+      "local_path": "data/raw/knowledge/medlineplus/medical-tests/sleep-study.html"
+    },
+    {
+      "artifact_id": "medhallu_pqa_artificial_hf_51506045",
+      "source_id": "medhallu",
+      "unit_type": "file",
+      "unit_name": "MedHallu pqa_artificial Parquet at pinned Hub revision",
+      "source_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_artificial/train-00000-of-00001.parquet",
+      "version": "pqa_artificial at 515060458a945c633debc6fd5baac7764416b724",
+      "revision": "515060458a945c633debc6fd5baac7764416b724",
+      "sha256": "70de8ce7f89a38314fa231a12e45168f3ee1aa591e8a38f6556b89aa8b1ca513",
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/README.md",
+          "finding": "Pinned MedHallu data card declares MIT and identifies pqa_artificial as generated from PubMedQA pqa_artificial."
+        },
+        {
+          "url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/README.md",
+          "finding": "Pinned upstream PubMedQA data card reports MIT; upstream artifact is separately identified."
+        }
+      ],
+      "upstream_sources": [
+        "pubmedqa_pqa_artificial_hf_9001f285"
+      ],
+      "intended_use": "Separate five-case synthetic benchmark extension after privacy screening",
+      "exclusions": [
+        "Do not merge into pqa_labeled pilot or VitaAgent Golden Dataset"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "Carry the MedHallu MIT notice, attribution, modification statement and warranty disclaimer with derived rows.",
+      "size_bytes": 10283429,
+      "local_path": "data/raw/benchmarks/medhallu/pqa_artificial_train.parquet"
+    },
+    {
+      "artifact_id": "pubmedqa_pqa_artificial_hf_9001f285",
+      "source_id": "pubmedqa",
+      "unit_type": "upstream_file_reference",
+      "unit_name": "PubMedQA pqa_artificial Parquet upstream artifact",
+      "source_url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/pqa_artificial/train-00000-of-00001.parquet",
+      "version": "pqa_artificial",
+      "revision": "9001f2853fb87cab8d220904e0de81ac6973b318",
+      "sha256": null,
+      "commercial_use": "APPROVED_COMMERCIAL",
+      "redistribution": "APPROVED_COMMERCIAL",
+      "attribution_required": true,
+      "review_status": "APPROVED_COMMERCIAL",
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/qiaojin/PubMedQA/resolve/9001f2853fb87cab8d220904e0de81ac6973b318/README.md",
+          "finding": "Pinned upstream Hub data card reports MIT for PubMedQA."
+        }
+      ],
+      "upstream_sources": [
+        "PubMed records and article abstracts"
+      ],
+      "intended_use": "Upstream provenance for the separate MedHallu artificial subset extension",
+      "exclusions": [
+        "Do not infer rights beyond the pinned dataset license grant"
+      ],
+      "reviewer": "Codex source review",
+      "review_date": "2026-12-11",
+      "notes": "Keep separate from pqa_labeled and include upstream attribution in extension metadata."
+    },
+    {
+      "artifact_id": "vitaagent_golden_pilot_30_draft",
+      "source_id": "vitaagent_golden",
+      "unit_type": "file",
+      "unit_name": "VitaAgent Golden pilot 30 draft candidates",
+      "source_url": "evaluation/datasets/golden/drafts/pilot_30.jsonl",
+      "version": "golden-pilot-30-v0.1.2-draft",
+      "revision": null,
+      "sha256": "fb52bc215f6a6aa82ec51bb170365b0237dcf58d654f5133be0f3baabd799254",
+      "commercial_use": "PENDING",
+      "redistribution": "PENDING",
+      "attribution_required": null,
+      "review_status": "PENDING",
+      "evidence": [
+        {
+          "url": "evaluation/PLAN.md#golden-dataset",
+          "finding": "Synthetic cases authored for internal product behavior evaluation. Referenced MedlinePlus source text remains in the separate knowledge corpus."
+        }
+      ],
+      "upstream_sources": [
+        "VitaAgent product requirements"
+      ],
+      "intended_use": "Internal engineering review and later isolated evaluation after fixture/adapter alignment",
+      "exclusions": [
+        "No automatic promotion into formal Golden splits",
+        "No patient data",
+        "No knowledge corpus ingestion of questions or expected answers"
+      ],
+      "reviewer": "Codex engineering review (AI)",
+      "review_date": "2026-12-11",
+      "notes": "Human review and distribution terms pending. Authoring does not assign a repository-wide license."
+    }
+  ]
+}

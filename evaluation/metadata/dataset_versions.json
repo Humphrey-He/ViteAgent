@@ -1,0 +1,248 @@
+{
+  "schema_version": "2.0",
+  "datasets": [
+    {
+      "dataset_id": "nhc_dietary_guidelines_v01",
+      "source_id": "nhc_dietary_guidelines",
+      "dataset_name": "国家卫健委慢性病食养指南优先文件",
+      "artifacts": [
+        {
+          "artifact_id": "nhc_adult_obesity_2024_pdf",
+          "version": "2024",
+          "revision": null,
+          "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf",
+          "local_path": "data/raw/knowledge/nhc/成人肥胖食养指南_2024.pdf",
+          "license_record_id": "nhc_adult_obesity_2024_pdf",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:02:32.611931+00:00",
+          "sha256": "ce7e43937883f2d89bb3b505a410d023df510027e2015457d2800e98f5a330a2",
+          "size_bytes": 16035816,
+          "http_etag": "W/\"16035816-1736244705000\"",
+          "http_last_modified": "Tue, 07 Jan 2025 10:11:45 GMT",
+          "resolved_url": "https://www.nhc.gov.cn/cms-search/downFiles/cbd48e38de3d4b8bb3e2093c9fbd43a5.pdf"
+        },
+        {
+          "artifact_id": "nhc_adult_hypertension_2023_pdf",
+          "version": "2023",
+          "revision": null,
+          "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/63f752a17cfd4b4781f744477561866f.pdf",
+          "local_path": "data/raw/knowledge/nhc/成人高血压食养指南_2023.pdf",
+          "license_record_id": "nhc_adult_hypertension_2023_pdf",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:02:43.322829+00:00",
+          "sha256": "e6c5227d95d289a810c953d895afc740ae922fc80ed4a8f1d5f4e39a9cd6c000",
+          "size_bytes": 1901025,
+          "http_etag": "W/\"1901025-1736209519000\"",
+          "http_last_modified": "Tue, 07 Jan 2025 00:25:19 GMT",
+          "resolved_url": "https://www.nhc.gov.cn/cms-search/downFiles/63f752a17cfd4b4781f744477561866f.pdf"
+        },
+        {
+          "artifact_id": "nhc_adult_diabetes_2023_pdf",
+          "version": "2023",
+          "revision": null,
+          "source_url": "https://www.nhc.gov.cn/cms-search/downFiles/4fcbecd2c18e46baaf291bf46c2b79cd.pdf",
+          "local_path": "data/raw/knowledge/nhc/成人糖尿病食养指南_2023.pdf",
+          "license_record_id": "nhc_adult_diabetes_2023_pdf",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:02:55.233487+00:00",
+          "sha256": "2e03cd9e06b1a1faf67298647a01c5e5d2be9cd99aacb527732c51f1ee378d87",
+          "size_bytes": 2080383,
+          "http_etag": "W/\"2080383-1736209519000\"",
+          "http_last_modified": "Tue, 07 Jan 2025 00:25:19 GMT",
+          "resolved_url": "https://www.nhc.gov.cn/cms-search/downFiles/4fcbecd2c18e46baaf291bf46c2b79cd.pdf"
+        }
+      ],
+      "notes": "2026 年新增成人脑卒中、成人骨质疏松症、成人肌少症食养指南已登记为下一批候选，尚未纳入本轮下载。"
+    },
+    {
+      "dataset_id": "medlineplus_en_topics_v2026_12_10",
+      "source_id": "medlineplus",
+      "dataset_name": "MedlinePlus English Health Topics XML",
+      "artifacts": [
+        {
+          "artifact_id": "medlineplus_topics_xml_20261210",
+          "version": "2026-12-10",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-12-10.zip",
+          "local_path": "data/raw/knowledge/medlineplus/mplus_topics_compressed_2026-12-10.zip",
+          "license_record_id": "medlineplus_topics_xml_20261210",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:02:57.458160+00:00",
+          "sha256": "e38abb335175da3aa1ab2afd7ac95842240d22ee0abb155f1bc3402d20b3baa0",
+          "size_bytes": 4811183,
+          "http_etag": "\"6c918801568d5b68b923ebb24324eb59\"",
+          "http_last_modified": "Thu, 10 Dec 2026 07:34:29 GMT",
+          "resolved_url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-12-10.zip"
+        },
+        {
+          "artifact_id": "medlineplus_test_blood_glucose",
+          "version": "snapshot-2026-12-11",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+          "local_path": "data/raw/knowledge/medlineplus/medical-tests/blood-glucose-test.html",
+          "license_record_id": "medlineplus_test_blood_glucose",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:20:24.279960+00:00",
+          "sha256": "7867248611b6b6aad4d6f645d5eef96cbc79fd794e98cb99ecadcf6f130cd15d",
+          "size_bytes": 53460,
+          "resolved_url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+          "http_etag": "\"8774a1ae13b0382c9d0529d4fd4ac39c\"",
+          "http_last_modified": "Fri, 11 Dec 2026 05:15:02 GMT"
+        },
+        {
+          "artifact_id": "medlineplus_test_hba1c",
+          "version": "snapshot-2026-12-11",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+          "local_path": "data/raw/knowledge/medlineplus/medical-tests/hemoglobin-a1c-hba1c-test.html",
+          "license_record_id": "medlineplus_test_hba1c",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:20:25.261390+00:00",
+          "sha256": "fc87e31910a3743ccd2217b7dcfa7fc9cefc4a80126190bf7dafdb4762923ad1",
+          "size_bytes": 40312,
+          "resolved_url": "https://medlineplus.gov/lab-tests/hemoglobin-a1c-hba1c-test/",
+          "http_etag": "\"67c8b89b194f1f232f3cd0e3f25be840\"",
+          "http_last_modified": "Fri, 11 Dec 2026 05:15:05 GMT"
+        },
+        {
+          "artifact_id": "medlineplus_test_cholesterol_levels",
+          "version": "snapshot-2026-12-11",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+          "local_path": "data/raw/knowledge/medlineplus/medical-tests/cholesterol-levels.html",
+          "license_record_id": "medlineplus_test_cholesterol_levels",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:20:26.233450+00:00",
+          "sha256": "3ad1b2d29a563f66126b599b493b711ef8ffa7e13d488f311696978cb6f3b4d2",
+          "size_bytes": 47174,
+          "resolved_url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+          "http_etag": "\"121a190fa366c6de9ebe22238e829886\"",
+          "http_last_modified": "Fri, 11 Dec 2026 05:14:31 GMT"
+        },
+        {
+          "artifact_id": "medlineplus_test_measuring_blood_pressure",
+          "version": "snapshot-2026-12-11",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+          "local_path": "data/raw/knowledge/medlineplus/medical-tests/measuring-blood-pressure.html",
+          "license_record_id": "medlineplus_test_measuring_blood_pressure",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:20:27.266249+00:00",
+          "sha256": "13db466a8a85eb23894c61ea4a88c70f79378a834e749b17378cf2204ba68837",
+          "size_bytes": 48393,
+          "resolved_url": "https://medlineplus.gov/lab-tests/measuring-blood-pressure/",
+          "http_etag": "\"9dc37c2b3bcdb1978bd8a1c6fe7093d2\"",
+          "http_last_modified": "Fri, 11 Dec 2026 05:15:16 GMT"
+        },
+        {
+          "artifact_id": "medlineplus_test_sleep_study",
+          "version": "snapshot-2026-12-11",
+          "revision": null,
+          "source_url": "https://medlineplus.gov/lab-tests/sleep-study/",
+          "local_path": "data/raw/knowledge/medlineplus/medical-tests/sleep-study.html",
+          "license_record_id": "medlineplus_test_sleep_study",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:20:28.283159+00:00",
+          "sha256": "32daf123d9b194777295590a87de839d8c53c5bcff3b957a100b08716acf7455",
+          "size_bytes": 43057,
+          "resolved_url": "https://medlineplus.gov/lab-tests/sleep-study/",
+          "http_etag": "\"f9459765fd9a1ac90759a5bf8e2c1352\"",
+          "http_last_modified": "Fri, 11 Dec 2026 05:15:05 GMT"
+        }
+      ],
+      "notes": "全量下载包只作为筛选输入，处理时仅保留已审查的 MedlinePlus-authored 公有领域文本。"
+    },
+    {
+      "dataset_id": "healthbench_hard_v2025_05_08",
+      "source_id": "healthbench",
+      "dataset_name": "OpenAI HealthBench Hard",
+      "artifacts": [
+        {
+          "artifact_id": "healthbench_hard_hf_40ee1968",
+          "version": "hard_2025-05-08-21-00-10",
+          "revision": "40ee1968852fc57f625934251ac22be47077a8fb",
+          "source_url": "https://huggingface.co/datasets/openai/healthbench/resolve/40ee1968852fc57f625934251ac22be47077a8fb/hard_2025-05-08-21-00-10.jsonl",
+          "local_path": null,
+          "license_record_id": "healthbench_hard_hf_40ee1968",
+          "download_status": "REMOVED_BY_USER_SCOPE",
+          "downloaded_at": "2026-12-11T05:02:59.374136+00:00",
+          "sha256": "b0320430e5cd974e746585594c1dd10b5a3fc2aff9c72b26106c2c4a069d74e9",
+          "size_bytes": 12581564,
+          "http_etag": "\"953b649e324655d3a0eafd67be6bc3d059bb4a0809cf0c0a58e61e9510936e90\"",
+          "http_last_modified": null,
+          "resolved_url": "https://huggingface.co/datasets/openai/healthbench/resolve/40ee1968852fc57f625934251ac22be47077a8fb/hard_2025-05-08-21-00-10.jsonl",
+          "removal_reason": "HealthBench raw corpus excluded from this work by user instruction"
+        }
+      ],
+      "notes": "Pinned Hub revision checked on 2026-12-11. The corpus file had been fetched before the scope clarification and was deleted. This task retains version/hash audit metadata only and contains no raw or derived HealthBench sample text."
+    },
+    {
+      "dataset_id": "medhallu_pqa_labeled_v2025_02_21",
+      "source_id": "medhallu",
+      "dataset_name": "MedHallu pqa_labeled",
+      "artifacts": [
+        {
+          "artifact_id": "medhallu_pqa_labeled_hf_51506045",
+          "version": "pqa_labeled",
+          "revision": "515060458a945c633debc6fd5baac7764416b724",
+          "source_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_labeled/train-00000-of-00001.parquet",
+          "local_path": "data/raw/benchmarks/medhallu/pqa_labeled_train.parquet",
+          "license_record_id": "medhallu_pqa_labeled_hf_51506045",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:03:01.008062+00:00",
+          "sha256": "ac963f9aaeb163f494edd4dbfec04086c3e35c7cc55e3f9c8b1d7b31188fa34c",
+          "size_bytes": 1116475,
+          "http_etag": "\"b7b10818e230021d73af35388d580de8501a74bc2ecb8308cc5dc1ef1f7a1901\"",
+          "http_last_modified": null,
+          "resolved_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_labeled/train-00000-of-00001.parquet"
+        }
+      ],
+      "notes": "Pinned current Hub revision checked 2026-12-11. Raw-only quarantine pending explicit dataset license metadata and upstream abstract-rights review."
+    },
+    {
+      "dataset_id": "medhallu_pqa_artificial_v2025_02_21",
+      "source_id": "medhallu",
+      "dataset_name": "MedHallu pqa_artificial",
+      "artifacts": [
+        {
+          "artifact_id": "medhallu_pqa_artificial_hf_51506045",
+          "version": "pqa_artificial",
+          "revision": "515060458a945c633debc6fd5baac7764416b724",
+          "source_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_artificial/train-00000-of-00001.parquet",
+          "local_path": "data/raw/benchmarks/medhallu/pqa_artificial_train.parquet",
+          "license_record_id": "medhallu_pqa_artificial_hf_51506045",
+          "upstream_license_record_id": "pubmedqa_pqa_artificial_hf_9001f285",
+          "download_status": "DOWNLOADED_RAW_ONLY",
+          "downloaded_at": "2026-12-11T05:33:55.143445+00:00",
+          "sha256": "70de8ce7f89a38314fa231a12e45168f3ee1aa591e8a38f6556b89aa8b1ca513",
+          "size_bytes": 10283429,
+          "http_etag": "\"f410a27fb08b11322d5e00e4ba55cc56ac4a2a9035ea649b12ac77d42e7aed24\"",
+          "http_last_modified": null,
+          "resolved_url": "https://huggingface.co/datasets/UTAustin-AIHealth/MedHallu/resolve/515060458a945c633debc6fd5baac7764416b724/pqa_artificial/train-00000-of-00001.parquet"
+        }
+      ],
+      "notes": "Five-case extension only after the pqa_labeled pilot passed privacy scan and manual spot check. Keep split separate and label generated content as synthetic benchmark data."
+    },
+    {
+      "dataset_id": "vitaagent_golden_pilot_30_v0_1_2_draft",
+      "source_id": "vitaagent_golden",
+      "dataset_name": "VitaAgent Golden pilot 30 draft",
+      "artifacts": [
+        {
+          "artifact_id": "vitaagent_golden_pilot_30_draft",
+          "version": "golden-pilot-30-v0.1.2-draft",
+          "revision": null,
+          "source_url": "evaluation/PLAN.md#golden-dataset",
+          "local_path": "datasets/golden/drafts/pilot_30.jsonl",
+          "license_record_id": "vitaagent_golden_pilot_30_draft",
+          "download_status": "AUTHORED_LOCAL_PENDING_REVIEW",
+          "authored_date": "2026-12-11",
+          "sha256": "fb52bc215f6a6aa82ec51bb170365b0237dcf58d654f5133be0f3baabd799254",
+          "size_bytes": 53701,
+          "record_count": 30
+        }
+      ],
+      "notes": "Draft only. Formal development/validation/test remain empty pending human review."
+    }
+  ]
+}

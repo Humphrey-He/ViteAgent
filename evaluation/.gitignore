@@ -1,0 +1,10 @@
+# Keep external source files and derived corpora out of Git by default.
+data/raw/**
+data/processed/**
+!data/raw/**/.gitkeep
+!data/processed/**/.gitkeep
+
+# Evaluation outputs may contain prompts, model output, or sensitive traces.
+data/evaluation/**
+!data/evaluation/**/.gitkeep
+reports/runs/**

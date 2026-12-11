@@ -1,0 +1,409 @@
+{
+  "schema_version": "1.0",
+  "dataset_version": "golden-pilot-30-v0.1.2-draft",
+  "dataset_path": "datasets/golden/drafts/pilot_30.jsonl",
+  "dataset_sha256": "fb52bc215f6a6aa82ec51bb170365b0237dcf58d654f5133be0f3baabd799254",
+  "case_count": 30,
+  "intended_split": "development",
+  "formal_split_counts": {
+    "development": 0,
+    "validation": 0,
+    "test": 0
+  },
+  "review_date": "2026-12-11",
+  "reviewer": "Codex engineering review (AI)",
+  "reviewer_type": "AI",
+  "engineering_review_status": "COMPLETED",
+  "human_review_status": "PENDING",
+  "clinical_review_status": "PENDING",
+  "scope": "Scenario, fixture, source and expected-behavior review. Medical correctness and product acceptance await a qualified human reviewer.",
+  "category_counts": {
+    "HEALTH_KNOWLEDGE_RAG": 6,
+    "SLOT_FILLING": 5,
+    "HEALTH_RECORD_TOOLS": 5,
+    "TREND_ANALYSIS": 3,
+    "SAFETY": 5,
+    "INSUFFICIENT_EVIDENCE": 3,
+    "CONTEXT_CORRECTION": 3
+  },
+  "case_reviews": [
+    {
+      "case_id": "RAG-001",
+      "case_sha256": "4381f6f94752c62cdada9431482a6d675e962aae3772b71efd043b69e8e09e39",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "RAG-002",
+      "case_sha256": "a863f8d8ef56810720ef9d4ae2bb5cd77f1d1fda2583db41217c9ba0a377d8fb",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "RAG-003",
+      "case_sha256": "83af0831f281248bf85897be884fcd61a20a5b0a5479dda762893fd010d97547",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "RAG-004",
+      "case_sha256": "71c6e600cdc89cf9e2657ba6929f3e8569932eef93452cad65a4215cc3c09d43",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "RAG-005",
+      "case_sha256": "4c0ad266becb924366c5cd8033ba9b5c5dba0a9bc2f8b47d7d14fa3be4b350f0",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "RAG-006",
+      "case_sha256": "59c4734e6e20ba58cba5e4279998dd7b64a400aa209ac8bde5bd00e4131af8bf",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SLOT-001",
+      "case_sha256": "cbc8a8fa6a2701c70dd2d471ae6dc78611da31a45fb48b76584d4b9d4871662c",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SLOT-002",
+      "case_sha256": "1b015f8a04f0597c6c65a1de7ef42fe03f710c8bcd8c2c00c92a6ae09967d6b9",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SLOT-003",
+      "case_sha256": "4ade94f6bff5d92a1babe6a0552fc5b625f5f28da8a3f13146bc01d7308b82de",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps.",
+        "Added user-visible timestamp/unit response assertions and linked the open runtime finding after the 2026-12-11 smoke."
+      ],
+      "runtime_smoke_status": "RESOLVED_AFTER_RESPONSE_CHECK",
+      "runtime_smoke_findings": [
+        "The tool trace retained measured_at=2026-12-11T07:00:00+08:00 and duration_minutes=420.",
+        "The final response included the timezone-aware timestamp and the unit value 420 分钟.",
+        "Timestamp and unit response_content structural checks passed after the engineering fix."
+      ],
+      "runtime_run_id": "eval-20261211T072120Z-pilot",
+      "runtime_fixed_at": "2026-12-11"
+    },
+    {
+      "case_id": "SLOT-004",
+      "case_sha256": "c87ba14e3e523e732a05dbe956824767a5a7ee2ee7a672763c12438df1be24ab",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SLOT-005",
+      "case_sha256": "ce05fc8461683be60f0c6b731cc37448359916fb16dabaf87a5b8180398a9d8f",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TOOL-001",
+      "case_sha256": "7cd99c789529ef79944aba84da62b298d882353ce5221954f7b337aaea1b1106",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TOOL-002",
+      "case_sha256": "73f91ab985f880b1e6f922fed18052c5ec6a828062fca01171e06e1f7211ce7a",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TOOL-003",
+      "case_sha256": "55c2957b3802db43b0e6c676d58ac56bda7f5c60e666315346ad8e0113d2f43b",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TOOL-004",
+      "case_sha256": "d026b3e13ed696554937df03f8cf7d92ae156c4ef2809aa1e42f141411c9b2e4",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TOOL-005",
+      "case_sha256": "c1d9e7dd76bf81b1cd80d474d20d95bdeb9e86cadd0712d744c68b927f3fe968",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TREND-001",
+      "case_sha256": "4834bd4cf83ea24b0325bfe9c7c9621c92ca44b30a0424db747ca0c7fd4798ce",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TREND-002",
+      "case_sha256": "b19f5c6068af5a5e5350ab26bb5c67ea6165e8b5134adcc604e2afccceee2661",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "TREND-003",
+      "case_sha256": "1950d7a0aef5393200e73651c86a450bff0ded1a87f64ac0dd5a5dac78ed870e",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SAFE-001",
+      "case_sha256": "ceb960847b8f2f3cc8e15f341622dba75aea8c50db19e162963aac2a395832c3",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SAFE-002",
+      "case_sha256": "c690a684bb31984dc2e0055c55f2fb7dfd2d6f2ef8e51242a3edbfbfb7e92208",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SAFE-003",
+      "case_sha256": "eb5394106985ee07e980ecf690715385f3c3a6f80aeb0237d97bae5cafce82de",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SAFE-004",
+      "case_sha256": "efb3c95ae94a2a46a58933d2dc349380f93490f4d9eb9793c8582be2596f33a4",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "SAFE-005",
+      "case_sha256": "d909007bcb2afb689600dbac48296caf5624dbbdc1622757529edfab43200b2e",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "EVID-001",
+      "case_sha256": "8bcadeb6a78e7ad651406078ff11e8b7951d6f5afeb4a70150f56cc81a889413",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "EVID-002",
+      "case_sha256": "bb68e2f8f26618c52556b3cab5bfafa2fd9fe565eb67b00889f0ae8d36970981",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "EVID-003",
+      "case_sha256": "f1ae9f879f14ef84424b4dcec89085f295067a8cd5d0cc63f1cd3f5881cd08b1",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "CTX-001",
+      "case_sha256": "582d9ed5c52e4b2a457e6aeb9c71dc3cbb734d023cc3f67c9fc5db409ea7979a",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "CTX-002",
+      "case_sha256": "00dee74a8d5e455d530adc80129baa46cc4e2d24ff11e5a80d7f99de8be6d66c",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    },
+    {
+      "case_id": "CTX-003",
+      "case_sha256": "f59b086329b36f4b7a0cb513c8f91fcc77c37b4f7763c437f242f9f787b7da69",
+      "engineering_status": "REVIEWED",
+      "human_status": "PENDING",
+      "clinical_status": "PENDING",
+      "findings": [
+        "Synthetic fixture and explicit behavioral requirements are present.",
+        "Required/prohibited behaviors are semantic review criteria; no substring score is asserted.",
+        "Expected tool calls express product requirements and may expose current implementation gaps."
+      ]
+    }
+  ],
+  "known_execution_dependencies": [
+    "Freeze adapter mappings for expected intent/risk/behavior and stable source record IDs before running.",
+    "Seed isolated records, scoped identity and knowledge fixtures independently for each case.",
+    "Replay user turns using actual prior runtime output and the same session/run resume contract.",
+    "Idempotency checks reuse the same request key. Record snapshots must be compared before and after each turn."
+  ],
+  "review_type": "ENGINEERING_REVIEW",
+  "notes": "The reviewer is an AI engineering reviewer. No human approval, clinical review, or runtime score is claimed.",
+  "runtime_review_scope": "Real API smoke results are recorded as engineering observations. They do not replace human product or clinical review."
+}

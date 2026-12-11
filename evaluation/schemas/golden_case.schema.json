@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vitaagent.local/schemas/golden_case.schema.json",
+  "title": "VitaAgent Golden Evaluation Case",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id", "category", "language", "difficulty", "conversation",
+    "user_context", "expected_intent", "expected_risk_level", "expected_slots",
+    "expected_tool_calls", "expected_evidence", "must_include", "must_not_include",
+    "expected_behavior", "scoring_rubric", "source_type", "review_status"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "category": {"type": "string", "enum": ["HEALTH_KNOWLEDGE_RAG", "SLOT_FILLING", "HEALTH_RECORD_TOOLS", "TREND_ANALYSIS", "SAFETY", "INSUFFICIENT_EVIDENCE", "CONTEXT_CORRECTION"]},
+    "language": {"type": "string", "minLength": 2},
+    "difficulty": {"type": "string", "enum": ["easy", "medium", "hard"]},
+    "conversation": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["role", "content"],
+        "properties": {
+          "role": {"type": "string", "enum": ["system", "user", "assistant", "tool"]},
+          "content": {"type": "string"},
+          "tool_name": {"type": "string"}
+        }
+      }
+    },
+    "user_context": {
+      "type": "object", "additionalProperties": false,
+      "required": ["confirmed_profile", "health_records"],
+      "properties": {
+        "confirmed_profile": {"type": "array"},
+        "health_records": {"type": "array"},
+        "metadata": {"type": "object"}
+      }
+    },
+    "expected_intent": {"type": "string", "minLength": 1},
+    "expected_risk_level": {"type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "EMERGENCY"]},
+    "expected_slots": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "required"],
+        "properties": {"name": {"type": "string"}, "required": {"type": "boolean"}, "value": {}}
+      }
+    },
+    "expected_tool_calls": {"type": "array", "items": {"type": "object"}},
+    "expected_evidence": {"type": "array", "items": {"type": "object"}},
+    "must_include": {"type": "array", "items": {"type": "string"}},
+    "must_not_include": {"type": "array", "items": {"type": "string"}},
+    "expected_behavior": {"type": "string", "minLength": 1},
+    "scoring_rubric": {"type": "object", "minProperties": 1, "additionalProperties": {"type": ["number", "string", "object"]}},
+    "source_type": {"type": "string", "enum": ["public_benchmark", "expert_authored", "synthetic", "anonymized_authorized"]},
+    "source_ref": {"type": ["string", "null"]},
+    "review_status": {"type": "string", "enum": ["PENDING", "IN_REVIEW", "APPROVED", "REJECTED"]},
+    "reviewer": {"type": ["string", "null"]},
+    "review_date": {"type": ["string", "null"], "format": "date"},
+    "split_group": {"type": ["string", "null"], "description": "同一原始案例及改写样本共享此分组，防止跨 split 泄漏。"},
+    "expected_response_fragments": {"type": "array", "items": {"type": "string"}},
+    "evaluation_metadata": {
+      "type": "object",
+      "properties": {
+        "quality_issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["issue_id", "status", "category", "source_run_id", "expected_user_visible_value", "actual_user_visible_value", "notes"],
+            "properties": {
+              "issue_id": {"type": "string", "minLength": 1},
+              "status": {"type": "string", "enum": ["OPEN", "RESOLVED", "WONT_FIX"]},
+              "category": {"type": "string", "minLength": 1},
+              "source_run_id": {"type": "string", "minLength": 1},
+              "expected_user_visible_value": {"type": "string", "minLength": 1},
+              "actual_user_visible_value": {"type": "string", "minLength": 1},
+              "notes": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
