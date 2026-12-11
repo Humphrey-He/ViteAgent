@@ -91,6 +91,7 @@
 - OpenAI-compatible Chat 客户端、超时配置和持久化 Run 重试策略已实现。
 - 本机配置使用 `gpt-6.2-sol`，已有一次 Chat Completions 简单请求成功记录。
 - 当前回答实现是模型证据片段选择器，输出只接受来源材料中可逐字验证的摘录。
+- 2026-12-11 只读审计已确认 Provider 为 `openai-compatible`，本机 Base URL 为 `https://apikey.casa/v1`。当前模型仅在知识问答中选择检索摘录，意图分类和工具参数提取仍由规则及业务代码完成；请求未带入对话历史或个人档案上下文。服务端模型 ID 与历史聊天中的别名尚未通过模型清单或新的真实请求核实。详见 `docs/REAL_LLM_INTEGRATION_AUDIT.md`。
 - 当前尚无一组真实模型 30-case 业务链路的验收报告。现有 18/30 结果来自 mock，不作为真实模型分数。
 
 ### 难点与处理计划
